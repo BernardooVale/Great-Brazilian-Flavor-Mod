@@ -1,0 +1,61 @@
+﻿namespace = questao_religiosa
+
+questao_religiosa.1 = {
+    type = country_event
+
+    title = questao_religiosa.1.t
+    desc = questao_religiosa.1.d
+    flavor = questao_religiosa.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/southamerica_christianity.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1872.3.3
+        game_date <= 1872.4.3
+        NOT = {
+            has_variable = questao_religiosa_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = questao_religiosa_u 
+        }
+    }
+
+    option = {
+        name = questao_religiosa.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = n_questao_religiosa_m
+        }
+        add_modifier = {
+            name = n_questao_religiosa_apr_m
+            months = 60
+            is_decaying = yes
+        }
+    }
+    option = {
+        name = questao_religiosa.1.b
+        default_option = no
+
+        add_modifier = {
+            name = s_questao_religiosa_m
+        }
+        add_modifier = {
+            name = s_questao_religiosa_apr_m
+            months = 60
+            is_decaying = yes
+        }
+    }
+}

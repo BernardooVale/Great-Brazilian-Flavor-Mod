@@ -1,0 +1,52 @@
+﻿namespace = maua
+
+maua.1 = {
+    type = country_event
+
+    title = maua.1.t
+    desc = maua.1.d
+    flavor = maua.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/southamerica_factory_opening.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1860.1.1
+        game_date <= 1860.2.2
+        NOT = {
+            has_variable = maua_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = maua_u
+        }
+    }
+
+    option = {
+        name = maua.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = maua_m
+        }
+		add_modifier = {
+			name = maua_ind_m
+			months = 60
+		}
+
+        ig:ig_industrialists = {
+            remove_ideology = ideology_individualist
+            add_ideology = ideology_maua
+        }
+    }
+}

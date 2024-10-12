@@ -1,0 +1,43 @@
+﻿namespace = oswaldo_cruz
+
+oswaldo_cruz.1 = {
+    type = country_event
+
+    title = oswaldo_cruz.1.t
+    desc = oswaldo_cruz.1.d
+    flavor = oswaldo_cruz.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/unspecific_sick_in_hospital.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1892.1.1
+        game_date <= 1892.2.2
+        NOT = {
+            has_variable = oswaldo_cruz_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = oswaldo_cruz_u
+        }
+    }
+
+    option = {
+        name = oswaldo_cruz.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = oswaldo_cruz_m
+        }
+    }
+}

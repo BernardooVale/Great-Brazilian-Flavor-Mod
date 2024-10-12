@@ -1,0 +1,43 @@
+﻿namespace = carlos_chagas
+
+carlos_chagas.1 = {
+    type = country_event
+
+    title = carlos_chagas.1.t
+    desc = carlos_chagas.1.d
+    flavor = carlos_chagas.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/unspecific_sick_in_hospital.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1909.4.14
+        game_date <= 1909.5.14
+        NOT = {
+            has_variable = carlos_chagas_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = carlos_chagas_u
+        }
+    }
+
+    option = {
+        name = carlos_chagas.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = carlos_chagas_m
+        }
+    }
+}

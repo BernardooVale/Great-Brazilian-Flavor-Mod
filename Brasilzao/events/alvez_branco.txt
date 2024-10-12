@@ -1,0 +1,43 @@
+﻿namespace = alvez_branco
+
+alvez_branco.1 = {
+    type = country_event
+
+    title = alvez_branco.1.t
+    desc = alvez_branco.1.d
+    flavor = alvez_branco.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/unspecific_ruler_speaking_to_people.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1844.8.12
+        game_date <= 1844.9.12
+        NOT = {
+            has_variable = alvez_branco_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = alvez_branco_u
+        }
+    }
+
+    option = {
+        name = alvez_branco.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = tarifa_alvez_branco_m
+        }
+    }
+}

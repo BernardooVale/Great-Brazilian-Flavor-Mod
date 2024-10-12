@@ -1,0 +1,45 @@
+﻿namespace = regencia_feijo
+
+regencia_feijo.1 = {
+    type = country_event
+
+    title = regencia_feijo.1.t
+    desc = regencia_feijo.1.d
+    flavor = regencia_feijo.1.f
+
+    event_image = {
+        video = "votp_monarch_holding_court"
+    }
+    icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = {
+            has_variable = regencia_feijo_u
+        }
+        game_date >= 1836.1.2
+        game_date <= 1836.2.3
+        has_law = law_type:law_monarchy	
+    }
+
+    immediate = {
+        set_variable = {
+            name = regencia_feijo_u
+        }
+    }
+
+    option = {
+        name = regencia_feijo.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = regencia_feijo_m
+            months = 24
+        }
+    }
+}

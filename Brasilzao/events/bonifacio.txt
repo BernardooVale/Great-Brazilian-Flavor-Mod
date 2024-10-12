@@ -1,0 +1,50 @@
+﻿namespace = bonifacio
+
+bonifacio.1 = {
+    type = country_event
+
+    title = bonifacio.1.t
+    desc = bonifacio.1.d
+    flavor = bonifacio.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/unspecific_ruler_speaking_to_people.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1836.1.2
+        game_date <= 1836.2.3
+        NOT = {
+            has_variable = bonifacio_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = bonifacio_u
+        }
+    }
+
+    option = {
+        name = bonifacio.1.a
+        default_option = yes
+
+        ruler = {
+            add_trait = tutor_bonifacio
+        }
+
+        ig:ig_intelligentsia = {
+            remove_ideology = ideology_liberal
+            remove_ideology = ideology_anti_slavery
+            add_ideology = ideology_liberalismo_social
+            add_ideology = ideology_jose_bonifacio
+        }
+    }
+}

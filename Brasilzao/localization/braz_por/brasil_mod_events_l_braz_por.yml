@@ -1,0 +1,138 @@
+﻿l_braz_por:
+  alvez_branco.1.t: "Tarifa Alvez Branco"
+  alvez_branco.1.d: "Devemos taxar as importações para incentivar a produção nacional"
+  alvez_branco.1.f: "A Tarifa Alves Branco foi uma política tarifária implementada no Brasil em 1844, durante o governo de Diogo Antônio Feijó. O nome vem do então Ministro da Fazenda, Manuel Alves Branco. Essa tarifa tinha como objetivo proteger a indústria nacional e aumentar a arrecadação do governo.\n\n A medida estabelecia altos impostos sobre produtos importados, incentivando, assim, a produção interna e buscando reduzir a dependência de mercadorias estrangeiras. Contudo, essa política gerou controvérsias, pois, por um lado, ajudava a indústria, mas, por outro, elevava os preços dos produtos para os consumidores. Essa dualidade levou a debates intensos na sociedade da época sobre os impactos econômicos e sociais da tarifa."
+  alvez_branco.1.a: "Controlem as importações"
+
+  cafe_com_leite.1.t: "República do café com leite"
+  cafe_com_leite.1.d: "A balança de poder dos aristocratas"
+  cafe_com_leite.1.f: "A República do Café com Leite foi um período da história brasileira que se estendeu aproximadamente de 1889 a 1930, caracterizado pela hegemonia política de dois estados, São Paulo (café) e Minas Gerais (leite). O nome reflete a aliança política entre as elites dessas duas regiões, que dominavam a economia e a política nacional na época."
+  cafe_com_leite.1.a: "Eles devem liderar a nação"
+  cafe_com_leite.1.b: "Os latifundiários não podem controlar o país"
+
+  decreto_imperial.1.t: "Decreto Imperial de 1847"
+  decreto_imperial.1.d: "O novo Presidente do Conselho de Ministros"
+  decreto_imperial.1.f: "O Decreto Imperial de 1847, instituiu o cargo de presidente do conselho de ministros. Ele tinha a mesma função de um primeiro-ministro, mas ele era indicado pelo próprio imperador. Isso marcou o que foi conhecido como parlamentarismo às avessas, já que o monarca tinha muito mais poder que o parlamento"
+  decreto_imperial.1.a: "A palavra do imperador é lei"
+
+  duque_caxias.1.t: "General Duque de Caxias"
+  duque_caxias.1.d: "O maior militar brasileiro"
+  duque_caxias.1.f: "Duque de Caxias é considerado o patrono do exército brasileiro por ter tido um papel significativo na construção do exército brasileiro moderno e na consolidação da unidade nacional.\n\n Sua trajetória consolidou-o como um símbolo de patriotismo e lealdade, e ele é frequentemente considerado um dos grandes heróis nacionais do Brasil."
+  duque_caxias.1.a: "Verás que um filho teu não foge à luta"
+
+  encilhamento.1.t: "Encilhamento"
+  encilhamento.1.d: "A primeira crise financeira industrial"
+  encilhamento.1.f: "O Encilhamento foi um período de instabilidade econômica e financeira que ocorreu no Brasil entre 1889 e 1891, durante a Primeira República. O termo se refere a um conjunto de políticas econômicas implementadas pelo então Ministro da Fazenda, Rui Barbosa, que visavam estimular a economia, especialmente por meio da emissão de moeda e do incentivo ao investimento.\n\n Essas políticas resultaram em uma rápida expansão do crédito e na criação de várias empresas, muitas das quais eram especulativas. O que começou como uma tentativa de promover o crescimento econômico acabou levando a uma bolha financeira, com um excesso de emissão de papel-moeda e um aumento da inflação."
+  encilhamento.1.a: "Devemos aumentar o acesso ao crédito"
+  encilhamento.1.b: "Não podemos criar dinheiro do nada"
+
+  ex_escravos.1.t: "Pós escravidão"
+  ex_escravos.1.d: "Como lidar com os ex-escravos"
+  ex_escravos.1.f: "Ao fim da escravidão, pouco foi feito pelo governo para apoiar essa massa de pessoas que antes eram escravizadas. Como essas pessoas não tinham acesso a terras para se sustentar, muitas dessas pessoas voltaram para os mesmos trabalhos de antes sob as mesmas condições de escravo, ou então iam para as cidades em busca de oportunidade. Isso foi um dos motivadores para a atual concentração fundiária e a criação das favelas no Brasil"
+  ex_escravos.1.a: "Ninguém é mais responsável por eles"
+
+  lei_terras.1.t: "Lei de Terras 1850"
+  lei_terras.1.d: "Devemos regular as posses rurais do Brasil"
+  lei_terras.1.f: "Antes da lei, a posse de terras muitas vezes era informal e baseada em ocupação, o que gerava conflitos e insegurança na propriedade. A Lei de Terras estabeleceu que apenas terras que fossem compradas do governo seriam consideradas propriedade legal.\n\n Apesar de fazer sentido nos dias atuais, não era comum para a época e acabou dificultando o acesso a terras para os imigrantes e ex-escravos e concentrando as riquezas nas mãos dos latifundiários"
+  lei_terras.1.a: "Apenas quem tem dinheiro pode ter terras"
+  lei_terras.1.b: "A terra é um direito!"
+
+  questao_christie.1.t: "Questão Christie"
+  questao_christie.1.d1: "Contornamos a situação"
+  questao_christie.1.d2: "Piora com a Grã-Bretanha"
+  questao_christie.1.f: "A Questão Christie foi um conflito diplomático entre o Brasil e o Reino Unido que ocorreu entre 1863 e 1865, centrado na figura de um diplomata britânico chamado John Christie \n\n A Questão Christie é significativa porque ilustra as tensões entre a soberania nacional e a influência estrangeira, além de refletir a situação política interna do Brasil no século XIX. O episódio também teve implicações para a forma como o Brasil lidou com as potências estrangeiras, contribuindo para um processo de afirmação da soberania e da identidade nacional."
+  questao_christie.1.a: "A diplomacia sempre é o caminho"
+  questao_christie.1.b: "Ninguém interferirá na nossa nação"
+
+  questao_religiosa.1.t: "Questão Religiosa"
+  questao_religiosa.1.d: "As decisões papais"
+  questao_religiosa.1.f: "A Questão Religiosa foi um conflito entre o Estado brasileiro e a Igreja Católica que surgiu principalmente em torno da separação entre Igreja e Estado e as implicações dessa separação nas práticas religiosas e na educação."
+  questao_religiosa.1.a: "O estado não deve interferir na religião"
+  questao_religiosa.1.b: "Somos cristãos agora e sempre"
+
+  araujo_lima.1.t: "Regencia de Araujo Lima"
+  araujo_lima.1.d: "A segunda regência una"
+  araujo_lima.1.f: "A Regência de Araújo Lima ocorreu de 1837 a 1840, quando Pedro de Araújo Lima, o Marquês de Olinda, assumiu o cargo de regente do Brasil. Essa fase é considerada um período de transição, marcado por tentativas de estabilização política e o enfrentamento de crises sociais e regionais."
+  araujo_lima.1.a: "Ao novo Regente"
+
+  regencia_feijo.1.t: "Regencia de Feijó"
+  regencia_feijo.1.d: "A primeira regência una"
+  regencia_feijo.1.f: "Feijó, um político liberal, buscou implementar reformas que visavam modernizar o país e atender às demandas da população. Durante sua regência, houve tentativas de melhorar a educação, fortalecer a centralização do governo e combater as revoltas regionais, que eram comuns na época. No entanto, ele enfrentou dificuldades, como a oposição de grupos conservadores e a instabilidade política."
+  regencia_feijo.1.a: "Ao novo Regente"
+
+  revoltas_liberais.1.t: "Revoltas Liberais de 1842"
+  revoltas_liberais.1.d: "Por um país liberal"
+  revoltas_liberais.1.f: "As Revoltas Liberais de 1842 foram um conjunto de conflitos que ocorreram no Brasil, principalmente em Minas Gerais e São Paulo, e representaram a insatisfação dos liberais com o governo central, que era dominado por conservadores. Essas revoltas refletiram as tensões políticas e sociais da época, em um contexto de centralização do poder e insatisfação com as medidas do governo."
+  revoltas_liberais.1.a: "Acabem com esses rebeldes"
+  revoltas_liberais.1.b: "O país precisa de reformas"
+
+  maua.1.t: "Visconde de Mauá"
+  maua.1.d: "O primeiro grande burguês"
+  maua.1.f: "Mauá foi um empreendedor visionário, investindo em diversos setores, como transporte, ferrovia, metalurgia e energia. Ele fundou a primeira companhia de navegação a vapor do Brasil e foi responsável pela construção de importantes ferrovias, incluindo a Estrada de Ferro Mauá, que ligava o Rio de Janeiro a Petrópolis.\n\n Além de suas iniciativas empresariais, o Visconde de Mauá também se destacou como um defensor do liberalismo econômico e da educação. Ele acreditava na importância do investimento em infraestrutura para o desenvolvimento do país."
+  maua.1.a: "Avante indústria"
+
+  bonifacio.1.t: "José Bonifácio"
+  bonifacio.1.d: "Patriarca da Independencia do Brasil"
+  bonifacio.1.f: "Formado em Filosofia Natural e Ciências, Bonifácio se destacou como intelectual, promovendo o desenvolvimento de várias áreas, como a geologia e a botânica. Em sua atuação política, foi um dos principais conselheiros de Dom Pedro I e desempenhou um papel fundamental na emancipação do Brasil, advogando pela separação do país em relação à metrópole portuguesa.\n\n Bonifácio defendia uma monarquia constitucional e era favorável à igualdade e à educação como pilares para a construção de uma nação. Ele também se opôs à escravidão e buscou implementar reformas sociais e políticas.\n\n Sua importância histórica é reconhecida até hoje, e ele é lembrado como um dos principais arquitetos da identidade nacional brasileira."
+  bonifacio.1.a: "O primeiro político"
+
+  manifest_mundo.1.t: "O Manifesto ao Mundo"
+  manifest_mundo.1.d: "Uma declaração para os povos"
+  manifest_mundo.1.f: "O Manifesto ao Mundo, publicado em 1849, foi um documento escrito pelos revolucionários da Revolta Praieira, cujas principais condições eram voto universal, liberdade de expressão, garantia de emprego, separação dos 3 poderes, garantia dos direitos individuais, etc. É uma das primeiras manifestações de um pensamento de esquerda no Brasil"
+  manifest_mundo.1.a: "Trabalhadores, uni-vos"
+
+  santos_dummont.1.t: "Santos Dummont"
+  santos_dummont.1.d: "O pai da Aviação"
+  santos_dummont.1.f: "Alberto Santos Dumont foi um pioneiro da aviação brasileiro, conhecido por suas contribuições fundamentais para o desenvolvimento do voo. Santos Dumont é famoso por ter realizado o primeiro voo registrado de um avião mais pesado que o ar, o 14-bis, em 12 de novembro de 1906, em Paris. Este voo foi um marco histórico, pois, apesar de outros experimentos em aviação, foi o primeiro a ser feito de forma controlada e em público.\n\n Por esses feitos ele é considerado o verdadeiro pai da aviação, já que colocar um planador em uma catapulta e chamar isso de voar é a mesma coisa que jogar uma galinha e dizer que ela voa, não é mesmo irmãos Wright"
+  santos_dummont.1.a: "Maior inventor do Brasil"
+
+  imigracao_italiana.1.t: "Imigração italiana"
+  imigracao_italiana.1.d: "A cultura italo-brasileira"
+  imigracao_italiana.1.f: "A imigração italiana no Brasil ocorreu principalmente entre o final do século XIX e o início do século XX, em um contexto de mudanças sociais e econômicas na Itália e no Brasil. Aproximadamente 2 milhões de italianos emigraram para o Brasil nesse período, atraídos por promessas de trabalho e oportunidades em um país que estava em processo de urbanização e industrialização."
+  imigracao_italiana.1.a: "Bem-vindos, italianos"
+
+  semana_arte_moderna.1.t: "Semana de Arte Moderna"
+  semana_arte_moderna.1.d: "Um passo para o futuro"
+  semana_arte_moderna.1.f: "A Semana de Arte Moderna, realizada em fevereiro de 1922 no Teatro Municipal de São Paulo, foi um evento marcante que revolucionou a arte e a cultura no Brasil. Organizada por um grupo de artistas e intelectuais, como Mário de Andrade, Anita Malfatti, Oswald de Andrade e Villa-Lobos, a semana buscou romper com as tradições acadêmicas e promover novas expressões artísticas."
+  semana_arte_moderna.1.a: "Que mundo novo nós vivemos"
+
+  bovespa.1.t: "Bovespa"
+  bovespa.1.d: "Bolsa de Valores de São Paulo"
+  bovespa.1.f: "A B3, também conhecida como Bovespa, é a bolsa de valores do Brasil, localizada em São Paulo. Fundada em 1890, é uma das maiores e mais importantes bolsas de valores da América Latina. Em 2017, a Bovespa se fundiu com a Cetip, formando a B3, que agora opera não apenas ações, mas também uma variedade de ativos financeiros, como derivativos, commodities e títulos de dívida."
+  bovespa.1.a: "Cada vez mais rico"
+
+  oswaldo_cruz.1.t: "Oswaldo Cruz"
+  oswaldo_cruz.1.d: "Fundadores da medicina moderna no Brasil"
+  oswaldo_cruz.1.f: "Oswaldo Cruz foi um importante médico e sanitarista brasileiro, nascido em 5 de agosto de 1872, em São Luís do Maranhão, e falecido em 11 de fevereiro de 1917. Ele é amplamente reconhecido por suas contribuições à saúde pública no Brasil e por seu papel na erradicação de doenças infecciosas, como a febre amarela e a varíola."
+  oswaldo_cruz.1.a: "Saúde para o povo"
+
+  imigracao_jap.1.t: "Imigração Japonesa"
+  imigracao_jap.1.d: "A cultura sino-brasileira"
+  imigracao_jap.1.f: "A primeira onda de imigração japonesa começou em 1908, quando o navio Kasato Maru chegou ao Porto de Santos, trazendo cerca de 800 imigrantes. A principal motivação para essa migração foi a busca por melhores condições de vida, já que o Japão enfrentava problemas como superpopulação e crises econômicas."
+  imigracao_jap.1.a: "Bem-vindos, japoneses"
+
+  academia_brasileira_letras.1.t: "Academia Brasileira de Letras"
+  academia_brasileira_letras.1.d: "Beleza para nossa língua"
+  academia_brasileira_letras.1.f: "A ABL foi criada por um grupo de intelectuais, incluindo figuras proeminentes como Machado de Assis, um dos maiores escritores da literatura brasileira, que foi seu primeiro presidente. A ideia era estabelecer uma instituição que pudesse atuar como um fórum para discussões literárias e um espaço para a valorização da literatura e da língua portuguesa."
+  academia_brasileira_letras.1.a: "Cultura da nossa lingua"
+
+  revolta_vacina.1.t: "Revolta da Vacina"
+  revolta_vacina.1.d: "Vacinação às forças"
+  revolta_vacina.1.f: "No início do século XX, a cidade do Rio de Janeiro enfrentava uma grave epidemia de varíola, que causava altas taxas de mortalidade. O governo, sob a liderança do sanitarista Oswaldo Cruz, implementou a vacinação obrigatória como parte de um esforço para controlar a doença e melhorar as condições de saúde da população. A campanha de vacinação incluía medidas rigorosas, como a vacinação forçada e a penalização de quem se recusasse a se vacinar."
+  revolta_vacina.1.a: "Vacina obrigatória"
+  revolta_vacina.1.b: "O povo tem a liberdade de escolher"
+
+  carlos_chagas.1.t: "Carlos Chagas"
+  carlos_chagas.1.d: "Um dos grandes cientistas"
+  carlos_chagas.1.f: "A maior contribuição de Carlos Chagas ocorreu em 1909, quando ele descobriu a doença que leva seu nome, a doença de Chagas. Durante uma expedição em Lassance, Minas Gerais, ele identificou o protozoário Trypanosoma cruzi, causador da doença, e o inseto vetor, conhecido como barbeiro. Chagas não apenas descreveu a doença, mas também estabeleceu um completo ciclo da infecção, incluindo a forma clínica da doença, os modos de transmissão e a profilaxia. Ele foi um dos únicos, se não o único, a documentar todo o ciclo de uma doença"
+  carlos_chagas.1.a: "Saúde para o povo"
+
+  coluna_prestes.1.t: "Coluna Prestes"
+  coluna_prestes.1.d: "Mundaças à vista"
+  coluna_prestes.1.f: "A Coluna Prestes foi um importante movimento de resistência política e militar que ocorreu no Brasil entre 1924 e 1927. Liderada pelo tenente Luís Carlos Prestes, a coluna consistiu em uma série de expedições militares que percorriam o interior do país, com o objetivo de combater a corrupção e a repressão do governo da época, que era dominado pela chamada política do café com leite."
+  coluna_prestes.1.a: "Avante trabalhadores"
+
+  codigo_civil.1.t: "Código Civil"
+  codigo_civil.1.d: "o primeiro código civil brasileiro"
+  codigo_civil.1.f: "Antes do Código de 1916, o Brasil utilizava as Ordenações Filipinas, um conjunto de leis que datavam do período colonial. Com o crescimento da sociedade brasileira e a necessidade de modernização das leis, surgiu a demanda por um novo código que refletisse as realidades sociais e econômicas da época."
+  codigo_civil.1.a: "Novo marco na legislação"

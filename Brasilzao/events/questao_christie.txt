@@ -1,0 +1,70 @@
+﻿namespace = questao_christie
+
+questao_christie.1 = {
+    type = country_event
+
+    title = questao_christie.1.t
+    desc = {
+        triggered_desc = {
+			desc = questao_christie.1.d1
+			trigger = {
+				NOT = { has_law = law_type:law_slave_trade }
+			}
+		}
+        triggered_desc = {
+			desc = questao_christie.1.d2
+			trigger = {
+		        has_law = law_type:law_slave_trade
+			}
+		}
+    }
+    flavor = questao_christie.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/unspecific_politicians_arguing.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1862.6.17
+        game_date <= 1862.7.17
+        NOT = {
+            has_variable = questao_christie_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = questao_christie_u 
+        }
+    }
+
+    option = {
+        name = questao_christie.1.a
+        trigger = {
+            NOT = { has_law = law_type:law_slave_trade }
+        }
+        default_option = yes
+        change_relations = {
+            country = c:GBR
+            value = 20
+        }
+    }
+    option = {
+        name = questao_christie.1.b
+        trigger = {
+            has_law = law_type:law_slave_trade
+        }
+        default_option = yes
+        change_relations = {
+            country = c:GBR
+            value = -60
+        }
+    }
+}

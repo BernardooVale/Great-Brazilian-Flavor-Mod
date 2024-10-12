@@ -1,0 +1,53 @@
+﻿namespace = cafe_com_leite
+
+cafe_com_leite.1 = {
+    type = country_event
+
+    title = cafe_com_leite.1.t
+    desc = cafe_com_leite.1.d
+    flavor = cafe_com_leite.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/southamerica_aristocrats.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1898.1.1
+        game_date <= 1898.2.2
+        NOT = {
+            has_variable = cafe_com_leite_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = cafe_com_leite_u
+        }
+    }
+
+    option = {
+        name = cafe_com_leite.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = s_cafe_com_leite_m
+            months = 120
+        }
+    }
+    option = {
+        name = cafe_com_leite.1.b
+        default_option = no
+
+        add_modifier = {
+            name = n_cafe_com_leite_m
+            months = 120
+        }
+    }
+}

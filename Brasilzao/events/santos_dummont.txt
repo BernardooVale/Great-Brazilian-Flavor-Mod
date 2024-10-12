@@ -1,0 +1,43 @@
+﻿namespace = santos_dummont
+
+santos_dummont.1 = {
+    type = country_event
+
+    title = santos_dummont.1.t
+    desc = santos_dummont.1.d
+    flavor = santos_dummont.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/unspecific_world_fair.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1906.10.23
+        game_date <= 1906.11.23
+        NOT = {
+            has_variable = santos_dummont_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = santos_dummont_u
+        }
+    }
+
+    option = {
+        name = santos_dummont.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = santos_dummont_m
+        }
+    }
+}

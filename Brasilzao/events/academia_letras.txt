@@ -1,0 +1,43 @@
+﻿namespace = academia_brasileira_letras
+
+academia_brasileira_letras.1 = {
+    type = country_event
+
+    title = academia_brasileira_letras.1.t
+    desc = academia_brasileira_letras.1.d
+    flavor = academia_brasileira_letras.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/unspecific_world_fair.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1896.12.15
+        game_date <= 1897.1.15
+        NOT = {
+            has_variable = academia_brasileira_letras_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = academia_brasileira_letras_u
+        }
+    }
+
+    option = {
+        name = academia_brasileira_letras.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = academia_brasileira_letras_m
+        }
+    }
+}

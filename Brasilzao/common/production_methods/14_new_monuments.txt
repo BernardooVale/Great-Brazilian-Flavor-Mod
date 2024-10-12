@@ -1,0 +1,65 @@
+﻿pm_default_building_ouro_preto = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+
+	is_hidden_when_unavailable = yes
+
+	state_modifiers = {
+		workforce_scaled = {
+			building_gold_mine_throughput_add = 0.2
+			building_gold_fields_throughput_add = 0.4
+		}
+	}
+
+	building_modifiers = {
+		level_scaled = {
+			building_employment_laborers_add = 100
+		}
+	}
+}
+
+pm_default_building_teatro_amazonas = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	
+	is_hidden_when_unavailable = yes
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_prestige_add = 15
+		}
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			building_arts_academy_throughput_add = 0.2
+			building_rubber_plantation_throughput_add = 0.2
+		}
+	}
+	
+	building_modifiers = {
+
+		level_scaled = {
+			building_employment_academics_add = 100
+		}
+	}
+}
+
+pm_default_building_brasilia = {
+	texture = "gfx/interface/icons/production_method_icons/wonders.dds"
+	
+	is_hidden_when_unavailable = yes
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_prestige_add = 25
+			building_government_administration_throughput_add = 0.1
+			country_authority_add = 50
+		}
+	}
+	
+	building_modifiers = {
+
+		level_scaled = {
+			building_employment_bureaucrats_add = 100
+		}
+	}
+}

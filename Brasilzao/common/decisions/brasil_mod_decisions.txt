@@ -1,0 +1,951 @@
+﻿
+guerra_cisplatina_decisao = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = guerra_cisplatina_u }
+    }
+
+    possible = {
+        has_technology_researched = nationalism
+    }
+
+    when_taken = {
+
+        s:STATE_URUGUAY = {
+            if = {
+				limit = {
+					any_scope_state = {
+						 NOT = {
+							owner = ROOT
+						}
+					}
+				}
+				add_claim = ROOT 
+			}
+        }
+        
+        set_variable = {
+            name = guerra_cisplatina_u
+        }
+    }
+
+    ai_chance = {
+		base = 100
+	}
+
+}
+
+conquista_cisplatina = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ        
+        has_variable = guerra_cisplatina_u
+        NOT = { has_variable = conquista_cisplatina_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            owns_entire_state_region = STATE_URUGUAY
+        }
+    }
+
+    when_taken = {
+        s:STATE_URUGUAY.region_state:BRZ = {
+            set_state_type = incorporated
+        }
+
+        s:STATE_URUGUAY = {
+            add_homeland = cu:brazilian
+        }
+
+        every_country = {
+            every_scope_state = {
+                limit = { state_region = s:STATE_URUGUAY }
+                every_scope_pop = {
+                    limit = {
+                        culture = cu:platinean
+                    }
+                    change_pop_culture = { target = cu:brazilian value = 1 }
+                }
+            }
+        }
+
+        set_variable = {
+            name = conquista_cisplatina_u
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}
+
+controle_total_parana = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        has_variable = conquista_cisplatina_u
+        NOT = { has_variable = controle_total_parana_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            owns_entire_state_region = STATE_URUGUAY
+        }
+        s:STATE_URUGUAY.region_state:BRZ = {
+            is_incorporated = yes
+        }
+    }
+
+    when_taken = {
+
+        s:STATE_CORRIENTES = {  
+			if = {
+				limit = {
+					any_scope_state = {
+						NOT = {
+							owner = ROOT
+						}
+					}
+				}
+				add_claim = ROOT 
+			}
+        }
+        set_variable = {
+            name = controle_total_parana_u
+        }
+    }
+
+    ai_chance = {
+		base = 100
+	}
+
+}
+
+controle_foz_rio_parana = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ        
+        has_variable = guerra_cisplatina_u
+        NOT = { has_variable = rio_parana_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            owns_entire_state_region = STATE_URUGUAY
+        }
+    }
+
+    when_taken = {
+        set_variable = {
+            name = rio_parana_u
+        }
+
+        if = {
+			limit = {
+				has_journal_entry = je_pedro_brazil
+			}
+			add_pedropoint_effect = 10
+		}
+
+        s:STATE_MINAS_GERAIS = {
+            add_state_trait = state_trait_parana_river
+        }
+        s:STATE_SAO_PAULO = {
+            add_state_trait = state_trait_parana_river
+        }
+        s:STATE_GOIAS = {
+            add_state_trait = state_trait_parana_river
+        }
+        s:STATE_MATO_GROSSO_DO_SUL = {
+            add_state_trait = state_trait_parana_river
+        }
+        s:STATE_PARANA = {
+            add_state_trait = state_trait_parana_river
+        }
+        s:STATE_SANTA_CATARINA = {
+            add_state_trait = state_trait_parana_river
+        }
+        s:STATE_RIO_GRANDE_DO_SUL = {
+            add_state_trait = state_trait_parana_river
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}	
+
+colegio_pedro_segundo = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = colegio_pedro_segundo_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+ 		        state_region = s:STATE_RIO_DE_JANEIRO
+ 		        any_scope_building = {
+ 			        is_building_type = building_university
+ 			        level >= 5				
+ 		        }
+ 	        }
+        }
+    }
+
+    when_taken = {
+        random_scope_state = {
+            limit = {
+                state_region = s:STATE_RIO_DE_JANEIRO
+            }
+            add_modifier = {
+                name = colegio_pedro_segundo_m
+            }
+        }
+        set_variable = {
+            name = colegio_pedro_segundo_u
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}
+
+ministerio_obras = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = ministerio_obras_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+                any_scope_building = {
+                    is_building_type = building_construction_sector	
+                    level >= 10
+                }
+            }
+        }
+    }
+
+    when_taken = {
+            add_modifier = {
+                name = ministerio_obras_m
+            }
+
+        set_variable = {
+            name = ministerio_obras_u
+        }
+    }
+
+    ai_chance = {
+		base = 100
+	}
+
+}
+
+gabinete_portugues_leitura_rio = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = gabinete_portugues_leitura_rio_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+ 		        state_region = s:STATE_RIO_DE_JANEIRO
+ 		        any_scope_building = {
+ 			        is_building_type = building_university
+ 			        level >= 7				
+ 		        }
+ 	        }
+        }
+    }
+
+    when_taken = {
+        random_scope_state = {
+            limit = {
+                state_region = s:STATE_RIO_DE_JANEIRO
+            }
+            add_modifier = {
+                name = gabinete_portugues_leitura_m
+            }
+        }
+        set_variable = {
+            name = gabinete_portugues_leitura_rio_u
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}
+
+gabinete_portugues_leitura_pernambuco = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = gabinete_portugues_leitura_pernambuco_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+ 		        state_region = s:STATE_PERNAMBUCO
+ 		        any_scope_building = {
+ 			        is_building_type = building_university
+ 			        level >= 5			
+ 		        }
+ 	        }
+        }
+    }
+
+    when_taken = {
+        random_scope_state = {
+            limit = {
+                state_region = s:STATE_PERNAMBUCO
+            }
+            add_modifier = {
+                name = gabinete_portugues_leitura_m
+            }
+        }
+
+        set_variable = {
+           name = gabinete_portugues_leitura_pernambuco_u
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}
+
+gabinete_portugues_leitura_bahia = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = gabinete_portugues_leitura_bahia_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+ 		        state_region = s:STATE_BAHIA
+ 		        any_scope_building = {
+ 			        is_building_type = building_university
+ 			        level >= 5			
+ 		        }
+ 	        }
+        }
+    }
+
+    when_taken = {
+        random_scope_state = {
+            limit = {
+                state_region = s:STATE_BAHIA
+            }
+            add_modifier = {
+                name = gabinete_portugues_leitura_m
+            }
+        }
+
+        set_variable = {
+           name = gabinete_portugues_leitura_bahia_u
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}
+
+ufop = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = ufop_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+ 		        state_region = s:STATE_MINAS_GERAIS
+ 		        any_scope_building = {
+ 			        is_building_type = building_university
+ 			        level >= 5				
+ 		        }
+ 	        }
+        }
+    }
+
+    when_taken = {
+
+        random_scope_state = {
+            limit = {
+                state_region = s:STATE_MINAS_GERAIS
+            }
+            add_modifier = {
+                name = ufop_m
+            }
+        }
+
+        set_variable = {
+           name = ufop_u
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}
+
+ufmg = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = ufmg_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+ 		        state_region = s:STATE_MINAS_GERAIS
+ 		        any_scope_building = {
+ 			        is_building_type = building_university
+ 			        level >= 10				
+ 		        }
+ 	        }
+        }
+    }
+
+    when_taken = {
+        random_scope_state = {
+            limit = {
+                state_region = s:STATE_MINAS_GERAIS
+            }
+            add_modifier = {
+                name = ufmg_m
+            }
+        }
+
+        set_variable = {
+           name = ufmg_u
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}
+
+usp = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = usp_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+ 		        state_region = s:STATE_SAO_PAULO
+ 		        any_scope_building = {
+ 			        is_building_type = building_university
+ 			        level >= 5				
+ 		        }
+ 	        }
+        }
+    }
+
+    when_taken = {
+        random_scope_state = {
+            limit = {
+                state_region = s:STATE_SAO_PAULO
+            }
+            add_modifier = {
+                name = usp_m
+            }
+        }
+
+        set_variable = {
+           name = usp_u
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}
+
+palacio_itamaraty = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = palacio_itamaraty_u}
+    }
+
+    possible = {
+        c:BRZ = {
+            country_rank = rank_value:great_power
+        }
+    }
+
+    when_taken = {
+        add_modifier = {
+            name = palacio_itamaraty_m
+        }
+
+        set_variable = {
+            name = palacio_itamaraty_u
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}
+
+central_brasil = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = central_brasil_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+ 		        state_region = s:STATE_RIO_DE_JANEIRO
+ 		        any_scope_building = {
+ 			        is_building_type = building_railway
+ 			        level >= 5				
+ 		        }
+ 	        }
+        }
+    }
+
+    when_taken = {
+
+        random_scope_state = {
+            limit = {
+                state_region = s:STATE_RIO_DE_JANEIRO
+            }
+            add_modifier = {
+                name = estacao_ferro_m
+            }
+            add_modifier = {
+                name = obras_modificador
+                months = 60
+            }
+        }
+
+        set_variable = {
+            name = central_brasil_u
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}
+
+central_bh = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = central_bh_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+ 		        state_region = s:STATE_MINAS_GERAIS
+ 		        any_scope_building = {
+ 			        is_building_type = building_railway
+ 			        level >= 5				
+ 		        }
+ 	        }
+        }
+    }
+
+    when_taken = {
+
+        random_scope_state = {
+            limit = {
+                state_region = s:STATE_MINAS_GERAIS
+            }
+            add_modifier = {
+                name = estacao_ferro_m
+            }
+            add_modifier = {
+                name = obras_modificador
+                months = 60
+            }
+        }
+
+        set_variable = {
+            name = central_bh_u
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}
+
+estrada_real = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = estrada_real_u }
+        has_variable = central_bh_u
+        has_variable = central_brasil_u
+    }
+
+    possible = {
+        has_variable = central_bh_u
+        has_variable = central_brasil_u
+    }
+
+    when_taken = {
+
+        if = {
+			limit = {
+				has_journal_entry = je_pedro_brazil
+			}
+			add_pedropoint_effect = 10
+		}
+
+        random_scope_state = {
+            limit = {
+                state_region = s:STATE_MINAS_GERAIS
+            }
+            add_modifier = {
+                name = estrada_real_m
+            }
+            add_modifier = {
+                name = estrada_real_ouro_m
+            }
+        }
+
+        random_scope_state = {
+            limit = {
+                state_region = s:STATE_RIO_DE_JANEIRO
+            }
+            add_modifier = {
+                name = estrada_real_m
+            }
+        }
+
+        set_variable = {
+            name = estrada_real_u
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}
+
+estacao_luz = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = estacao_luz_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+ 		        state_region = s:STATE_SAO_PAULO
+ 		        any_scope_building = {
+ 			        is_building_type = building_railway
+ 			        level >= 5				
+ 		        }
+ 	        }
+        }
+    }
+
+    when_taken = {
+
+        random_scope_state = {
+            limit = {
+                state_region = s:STATE_SAO_PAULO
+            }
+            add_modifier = {
+                name = estacao_ferro_m
+            }
+            add_modifier = {
+                name = obras_modificador
+                months = 60
+            }
+        }
+
+        set_variable = {
+            name = estacao_luz_u
+        }
+    }
+
+    ai_chance = {
+        base = 100
+    }
+}
+
+caixa = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = caixa_u }
+    }
+
+    possible = {
+        has_technology_researched = investment_banks
+    }
+
+    when_taken = {
+        add_modifier = {
+            name = caixa_m
+        }
+
+        set_variable = {
+            name = caixa_u
+        }
+    }
+
+    ai_chance = {
+		base = 100
+	}
+}
+
+diario_oficial = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = diario_oficial_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+                any_scope_building = {
+                    is_building_type = building_government_administration
+                    level >= 10
+                }
+            }
+        }
+        has_technology_researched = central_archives
+    }
+
+    when_taken = {
+        add_modifier = {
+            name = diario_oficial_m
+        }
+
+        set_variable = {
+            name = diario_oficial_u
+        }
+    }
+
+    ai_chance = {
+		base = 100
+	}
+}
+
+arquivos_museu_nacional = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = arquivos_museu_nacional_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+                state_region = s:STATE_RIO_DE_JANEIRO
+                any_scope_building = {
+                    is_building_type = building_arts_academy	
+                    level >= 5
+                }
+            }
+        }
+        has_technology_researched = philosophical_pragmatism
+
+    }
+
+    when_taken = {
+        add_modifier = {
+            name = arquivos_museu_nacional_m
+        }
+
+        set_variable = {
+            name = arquivos_museu_nacional_u
+        }
+    }
+
+    ai_chance = {
+		base = 100
+	}
+}
+
+tribunal_contas = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = tribunal_contas_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+                any_scope_building = {
+                    is_building_type = building_government_administration
+                    level >= 10
+                }
+            }
+        }
+        has_technology_researched = central_planning
+
+
+    }
+
+    when_taken = {
+        add_modifier = {
+                name = tribunal_contas_m
+            }
+
+        set_variable = {
+            name = tribunal_contas_u
+        }
+    }
+
+    ai_chance = {
+		base = 100
+	}
+}
+
+bondinho = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = bondinho_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            any_scope_state = {
+                state_region = s:STATE_RIO_DE_JANEIRO
+                total_urbanization >= 15
+            }
+        }
+        has_technology_researched = steel_frame_buildings
+    }
+
+    when_taken = {
+        add_modifier = {
+            name = bondinho_m
+        }
+
+        set_variable = {
+            name = bondinho_u
+        }
+    }
+
+    ai_chance = {
+		base = 100
+	}
+}
+
+ministerio_edu_saude = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = { has_variable = ministerio_edu_saude_u }
+    }
+
+    possible = {
+        c:BRZ = {
+            institution_investment_level = { 
+                institution = institution_schools
+                value >= 3 
+            }
+            institution_investment_level = { 
+                institution = institution_health_system
+                value >= 3 
+            }
+        }
+    }
+
+    when_taken = {
+        add_modifier = {
+                name = ministerio_educacao_saude_m
+            }
+
+        set_variable = {
+            name = ministerio_edu_saude_u
+        }
+    }
+
+    ai_chance = {
+		base = 100
+	}
+}
+
+reforma_agraria = {
+
+    is_shown = {
+        exists = c:BRZ
+        root = c:BRZ
+        has_modifier = ex_escravos_m
+        NOT = { has_variable = reforma_agraria_u }
+    }
+
+    possible = {
+            has_law	= law_type:law_homesteading
+    }
+
+    when_taken = {
+        remove_modifier = ex_escravos_m
+
+        add_modifier = {
+            name = imigrantes_m
+            months = 60
+        }
+
+        set_variable = {
+            name = reforma_agraria_u
+        }
+    }
+
+    ai_chance = {
+		base = 100
+	}
+}

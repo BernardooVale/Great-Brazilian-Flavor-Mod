@@ -1,0 +1,309 @@
+﻿tutor_bonifacio_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+    building_group_bg_mining_throughput_add = 0.05
+}
+
+regencia_feijo_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+    interest_group_ig_devout_pol_str_mult = 0.02
+}
+
+regencia_araujo_lima_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+    country_authority_mult = 0.05
+}
+
+tarifa_alvez_branco_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+    country_authority_add = 100
+}
+
+maua_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_capitalists_investment_pool_contribution_add = 0.15
+    state_infrastructure_add = 5
+}
+
+maua_ind_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    interest_group_ig_industrialists_pol_str_mult = 0.1
+    building_group_bg_heavy_industry_throughput_add = 0.05
+    building_group_bg_light_industry_throughput_add = 0.05
+}
+
+n_questao_religiosa_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+    interest_group_ig_devout_pop_attraction_mult = -0.1
+}
+
+n_questao_religiosa_apr_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+    interest_group_ig_devout_approval_add = -5
+}
+
+s_questao_religiosa_apr_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+    interest_group_ig_devout_approval_add = 5
+}
+
+s_questao_religiosa_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+    interest_group_ig_devout_pop_attraction_mult = 0.05
+}
+
+ex_escravos_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    state_poor_standard_of_living_add = -1
+    state_pop_qualifications_mult = -0.05
+    state_radicals_from_sol_change_mult = 0.05
+    state_education_access_add = -0.02
+    building_group_bg_agriculture_throughput_add = -0.05
+}
+
+n_encilhamento_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+    interest_group_ig_industrialists_approval_add = -2
+}
+
+s_encilhamento_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    interest_group_ig_industrialists_approval_add = 2
+    building_group_bg_heavy_industry_throughput_add = -0.05
+    building_group_bg_light_industry_throughput_add = -0.05
+}
+
+s_cafe_com_leite_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+    building_livestock_ranch_throughput_add = 0.2
+    building_coffee_plantation_throughput_add = 0.2
+    interest_group_ig_landowners_pol_str_mult = 0.1
+}
+
+n_cafe_com_leite_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    interest_group_ig_landowners_approval_add = -5
+    interest_group_ig_landowners_pol_str_mult = -0.1
+}
+
+colegio_pedro_segundo_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+    state_education_access_add = 0.02
+}
+
+gabinete_portugues_leitura_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+    state_education_access_add = 0.02
+}
+
+ufop_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+    state_education_access_add = 0.02
+    building_group_bg_mining_throughput_add = 0.1
+}
+
+ufmg_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+    state_education_access_add = 0.05
+    country_production_tech_research_speed_mult = 0.05
+}
+
+s_revolta_liberal_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+    interest_group_ig_landowners_pop_attraction_mult = -0.05
+    interest_group_ig_intelligentsia_pop_attraction_mult = 0.05
+}
+
+n_revolta_liberal_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+    interest_group_ig_landowners_pop_attraction_mult = 0.05
+    interest_group_ig_intelligentsia_pop_attraction_mult = -0.05
+}
+
+duque_caxias_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+    country_military_tech_research_speed_mult = 0.05
+    unit_army_experience_gain_mult = 0.05
+}
+
+decreto_imperial_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+    country_authority_add = 100
+    country_legitimacy_headofstate_add = 10
+}
+
+febre_amarela_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+    state_mortality_mult = 0.03
+}
+
+s_lei_terras_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    interest_group_ig_landowners_pop_attraction_mult = 0.05
+}
+
+s_lei_terras_apr_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    interest_group_ig_rural_folk_approval_add = -5
+}
+
+n_lei_terras_apr_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+    interest_group_ig_landowners_approval_add = -5    
+}
+
+n_lei_terras_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+    interest_group_ig_landowners_pop_attraction_mult = -0.05
+}
+
+palacio_itamaraty_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_influence_add = 100
+    country_improve_relations_speed_mult = 0.05
+    country_infamy_decay_mult = 0.05
+}
+
+santos_dummont_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+    country_prestige_add = 10
+    country_tech_research_speed_mult = 0.1
+}
+
+estacao_ferro_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_infrastructure_add = 5
+}
+
+ministerio_obras_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_construction_mult	= 0.05
+}
+
+obras_modificador = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_construction_mult = 0.2
+}
+
+caixa_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+    country_loan_interest_rate_mult	= -0.05
+}
+
+diario_oficial_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+    country_bureaucracy_mult = 0.1
+}
+
+estrada_real_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_infrastructure_add = 10
+}
+
+estrada_real_ouro_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    building_gold_mine_throughput_add = 0.15
+}
+
+imigrantes_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+    state_migration_pull_mult = 0.05
+}
+
+arquivos_museu_nacional_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+    country_society_tech_research_speed_mult = 0.05
+}
+
+grande_seca_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    building_group_bg_agriculture_throughput_add = -0.2
+}
+
+semana_arte_moderna_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+    country_society_tech_research_speed_mult = 0.05
+    country_prestige_add = 10
+}
+
+julio_cesar_ribeiro_souza_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+    country_society_tech_research_speed_mult = 0.02
+}
+
+bovespa_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+    state_market_access_price_impact = 0.05
+}
+
+oswaldo_cruz_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+    state_mortality_mult = -0.02
+    country_society_tech_research_speed_mult = 0.02
+}
+
+tribunal_contas_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+    state_tax_capacity_mult = 0.1
+}
+
+usp_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+    state_education_access_add = 0.05
+    country_tech_research_speed_mult = 0.05
+}
+
+futebol_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+    country_prestige_add = 10
+    country_radicals_from_legitimacy_mult = -0.05
+}
+
+academia_brasileira_letras_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+    country_prestige_add = 25
+    country_society_tech_research_speed_mult = 0.05
+}
+
+s_revolta_vacina_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+    state_radicals_from_sol_change_mult = 0.05
+    state_mortality_mult = -0.05
+}
+
+n_revolta_vacina_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+    state_mortality_mult = 0.05
+}
+
+carlos_chagas_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+    state_mortality_mult = -0.02
+    country_society_tech_research_speed_mult = 0.05
+}
+
+bondinho_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+    state_migration_pull_mult = 0.1
+}
+
+codigo_civil_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+    state_radicals_from_sol_change_mult = -0.05
+}
+
+exposicao_centenario_independecia_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+    country_prestige_add = 10
+    country_tech_research_speed_mult = 0.02
+}
+
+coluna_prestes_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+    interest_group_ig_trade_unions_pop_attraction_mult = 0.1
+}
+
+ministerio_educacao_saude_m = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+    state_mortality_mult = -0.05
+    state_education_access_add = 0.03
+}

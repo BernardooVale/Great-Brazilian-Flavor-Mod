@@ -1,0 +1,43 @@
+﻿namespace = bovespa
+
+bovespa.1 = {
+    type = country_event
+
+    title = bovespa.1.t
+    desc = bovespa.1.d
+    flavor = bovespa.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/unspecific_signed_contract.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1890.1.1
+        game_date <= 1890.2.2
+        NOT = {
+            has_variable = bovespa_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = bovespa_u
+        }
+    }
+
+    option = {
+        name = bovespa.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = bovespa_m
+        }
+    }
+}

@@ -1,0 +1,44 @@
+﻿namespace = imigracao_italiana
+
+imigracao_italiana.1 = {
+    type = country_event
+
+    title = imigracao_italiana.1.t
+    desc = imigracao_italiana.1.d
+    flavor = imigracao_italiana.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/unspecific_steam_ship.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1870.1.1
+        game_date <= 1870.2.2
+        NOT = {
+            has_variable = imigracao_italiana_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = imigracao_italiana_u
+        }
+    }
+
+    option = {
+        name = imigracao_italiana.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = imigrantes_m
+            months = 72
+        }
+    }
+}

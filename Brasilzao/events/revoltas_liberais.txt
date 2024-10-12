@@ -1,0 +1,53 @@
+﻿namespace = revoltas_liberais
+
+revoltas_liberais.1 = {
+    type = country_event
+
+    title = revoltas_liberais.1.t
+    desc = revoltas_liberais.1.d
+    flavor = revoltas_liberais.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/unspecific_politicians_arguing.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1842.1.1
+        game_date <= 1842.2.2
+        NOT = {
+            has_variable = revoltas_liberais_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = revoltas_liberais_u
+        }
+    }
+
+    option = {
+        name = revoltas_liberais.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = n_revolta_liberal_m
+            months = 60
+        }
+    }
+    option = {
+        name = revoltas_liberais.1.b
+        default_option = no
+
+        add_modifier = {
+            name = s_revolta_liberal_m
+            months = 60
+        }
+    }
+}

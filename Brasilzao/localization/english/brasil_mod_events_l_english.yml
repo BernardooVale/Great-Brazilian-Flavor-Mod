@@ -1,0 +1,138 @@
+﻿l_english:
+  alvez_branco.1.t: "Alvez Branco Tariff "
+  alvez_branco.1.d: "We must tax the imports to push for national production"
+  alvez_branco.1.f: "The Alves Branco Tariff was a tariff policy implemented in Brazil in 1844 during the government of Diogo Antônio Feijó. The name comes from the then Minister of Finance, Manuel Alves Branco. This tariff aimed to protect national industry and increase government revenue.\n\n The measure established high taxes on imported products, thus encouraging domestic production and seeking to reduce dependence on foreign goods. However, this policy generated controversies because, on one hand, it helped the industry, but on the other, it raised prices for consumers. This duality led to intense debates in society at the time about the economic and social impacts of the tariff."
+  alvez_branco.1.a: "Control imports."
+
+  cafe_com_leite.1.t: "Coffee and Milk Republic."
+  cafe_com_leite.1.d: "The balance of power of the aristocrats."
+  cafe_com_leite.1.f: "The Coffee and Milk Republic was a period in Brazilian history that lasted approximately from 1889 to 1930, characterized by the political hegemony of two states: São Paulo (coffee) and Minas Gerais (milk). The name reflects the political alliance between the elites of these two regions, who dominated the national economy and politics at the time."
+  cafe_com_leite.1.a: "They must lead the nation."
+  cafe_com_leite.1.b: "Landowners cannot control the country."
+
+  decreto_imperial.1.t: "Imperial Decree of 1847"
+  decreto_imperial.1.d: "The new President of the Council of Ministers."
+  decreto_imperial.1.f: "The Imperial Decree of 1847 established the position of President of the Council of Ministers. This role had the same function as a prime minister, but the president was appointed by the emperor himself. This marked what became known as reverse parliamentarism, as the monarch held much more power than the parliament."
+  decreto_imperial.1.a: "The word of the emperor is law."
+
+  duque_caxias.1.t: "General Duque de Caxias"
+  duque_caxias.1.d: "The greatest Brazilian military leader."
+  duque_caxias.1.f: "Duque de Caxias is considered the patron of the Brazilian army for his significant role in building the modern Brazilian army and consolidating national unity. His trajectory established him as a symbol of patriotism and loyalty, and he is often regarded as one of Brazil's great national heroes."
+  duque_caxias.1.a: "Verás que um filho teu não foge à luta"
+
+  encilhamento.1.t: "Encilhamento"
+  encilhamento.1.d: "The first industrial financial crisis of Brazil."
+  encilhamento.1.f: "The Encilhamento was a period of economic and financial instability that occurred in Brazil between 1889 and 1891, during the First Republic. The term refers to a set of economic policies implemented by the then Minister of Finance, Rui Barbosa, aimed at stimulating the economy, particularly through the issuance of currency and encouraging investment.\n\n These policies resulted in a rapid expansion of credit and the creation of several companies, many of which were speculative. What began as an attempt to promote economic growth ultimately led to a financial bubble, with excessive issuance of paper currency and an increase in inflation."
+  encilhamento.1.a: "We should increase access to credit."
+  encilhamento.1.b: "We cannot create money out of nothing."
+
+  ex_escravos.1.t: "Post-slavery."
+  ex_escravos.1.d: "How to deal with former slaves?"
+  ex_escravos.1.f: "At the end of slavery, little was done by the government to support the mass of people who had previously been enslaved. Since these individuals had no access to land to sustain themselves, many returned to the same jobs as before under the same conditions of slavery, while others moved to cities in search of opportunities. This was one of the drivers of the current land concentration and the creation of favelas in Brazil."
+  ex_escravos.1.a: "No one is responsible for them anymore."
+
+  lei_terras.1.t: "Land Law of 1850."
+  lei_terras.1.d: "We should regulate rural landholdings in Brazil."
+  lei_terras.1.f: "Before the law, land ownership was often informal and based on occupation, leading to conflicts and insecurity in property rights. The Land Law established that only land purchased from the government would be considered legal property.\n\n Although it makes sense today, it was not common at the time and ended up making access to land more difficult for immigrants and former slaves, concentrating wealth in the hands of landowners."
+  lei_terras.1.a: "Only those with money can own land."
+  lei_terras.1.b: "Land is a right"
+
+  questao_christie.1.t: "Questão ChristieChristie issue."
+  questao_christie.1.d1: "We dealt with the situation"
+  questao_christie.1.d2: "Deterioration in relations with Great Britain."
+  questao_christie.1.f: "The Christie Issue was a diplomatic conflict between Brazil and the United Kingdom that occurred from 1863 to 1865, centered around a British diplomat named John Christie. \n\n The Christie Issue is significant because it illustrates the tensions between national sovereignty and foreign influence, as well as reflecting Brazil's internal political situation in the 19th century. The episode also had implications for how Brazil interacted with foreign powers, contributing to a process of asserting sovereignty and national identity."
+  questao_christie.1.a: "Diplomacy is always the way."
+  questao_christie.1.b: "No one will interfere in our nation."
+
+  questao_religiosa.1.t: "Religious Issue."
+  questao_religiosa.1.d: "Papal decisions."
+  questao_religiosa.1.f: "The Religious Issue was a conflict between the Brazilian state and the Catholic Church that arose mainly around the separation of Church and State and the implications of this separation for religious practices and education."
+  questao_religiosa.1.a: "The state should not interfere in religion."
+  questao_religiosa.1.b: "We are Christians now and always."
+
+  araujo_lima.1.t: "Regency of Araujo Lima."
+  araujo_lima.1.d: "The Second Unified Regency."
+  araujo_lima.1.f: "The Regency of Araujo Lima occurred from 1837 to 1840, when Pedro de Araujo Lima, the Marquis of Olinda, took office as regent of Brazil. This period is considered a transitional phase, marked by attempts at political stabilization and the handling of social and regional crises."
+  araujo_lima.1.a: "To the new Regent."
+
+  regencia_feijo.1.t: "Regency of Feijó"
+  regencia_feijo.1.d: "The First Unified Regency."
+  regencia_feijo.1.f: "Feijó, a liberal politician, sought to implement reforms aimed at modernizing the country and addressing the population's demands. During his regency, there were attempts to improve education, strengthen government centralization, and combat regional revolts, which were common at the time. However, he faced difficulties, such as opposition from conservative groups and political instability."
+  regencia_feijo.1.a: "To the new Regent."
+
+  revoltas_liberais.1.t: "Liberal Revolts of 1842."
+  revoltas_liberais.1.d: "For a liberal country."
+  revoltas_liberais.1.f: "The Liberal Revolts of 1842 were a series of conflicts that occurred in Brazil, primarily in Minas Gerais and São Paulo, and represented the dissatisfaction of liberals with the central government, which was dominated by conservatives. These revolts reflected the political and social tensions of the time, in a context of centralized power and discontent with government measures."
+  revoltas_liberais.1.a: "Eliminate this rebels"
+  revoltas_liberais.1.b: "The country needs reforms."
+
+  maua.1.t: "Visconde de Mauá"
+  maua.1.d: "The first great brazilian bourgeois."
+  maua.1.f: "Mauá was a visionary entrepreneur, investing in various sectors such as transportation, railways, metallurgy, and energy. He founded Brazil's first steam navigation company and was responsible for building important railways, including the Mauá Railway, which connected Rio de Janeiro to Petrópolis.\n\n In addition to his business initiatives, the Viscount of Mauá was also a prominent advocate of economic liberalism and education. He believed in the importance of investing in infrastructure for the country's development."
+  maua.1.a: "Forward, industry!"
+
+  bonifacio.1.t: "José Bonifácio"
+  bonifacio.1.d: "Patriarch of Brazil's Independence."
+  bonifacio.1.f: "Educated in Natural Philosophy and Sciences, Bonifácio stood out as an intellectual, promoting the development of various fields such as geology and botany. In his political role, he was one of the main advisors to Dom Pedro I and played a crucial part in Brazil's emancipation, advocating for the country's separation from the Portuguese metropolis.\n\n Bonifácio supported a constitutional monarchy and favored equality and education as pillars for nation-building. He also opposed slavery and sought to implement social and political reforms.\n\n His historical importance is recognized to this day, and he is remembered as one of the key architects of Brazilian national identity."
+  bonifacio.1.a: "The first politician."
+
+  manifest_mundo.1.t: "The Manifesto to the World."
+  manifest_mundo.1.d: "A declaration to the peoples."
+  manifest_mundo.1.f: "The Manifesto ao Mundo, published in 1849, was a document written by the revolutionaries of the Praieira Revolt. Its main demands included universal suffrage, freedom of expression, job security, separation of the three powers, and guarantees of individual rights, among others. It is one of the earliest expressions of leftist thought in Brazil."
+  manifest_mundo.1.a: "Workers, unite!"
+
+  santos_dummont.1.t: "Santos Dummont"
+  santos_dummont.1.d: "The Father of Aviation."
+  santos_dummont.1.f: "Alberto Santos Dumont was a Brazilian aviation pioneer known for his fundamental contributions to the development of flight. He is famous for having made the first recorded flight of a heavier-than-air aircraft, the 14-bis, on November 12, 1906, in Paris. This flight was a historic milestone, as it was the first to be conducted in a controlled manner and in public, despite other aviation experiments that had taken place.\n\n For these achievements, he is considered the true father of aviation, as placing a glider on a catapult and calling it flying is the same as throwing a chicken and saying it can fly, isn't it Wright brothers?"
+  santos_dummont.1.a: "Greatest inventor of Brazil."
+
+  imigracao_italiana.1.t: "Italian immigration."
+  imigracao_italiana.1.d: "Italian-Brazilian culture."
+  imigracao_italiana.1.f: "Italian immigration to Brazil occurred mainly between the late 19th century and the early 20th century, amid social and economic changes in both Italy and Brazil. Approximately 2 million Italians emigrated to Brazil during this period, drawn by promises of work and opportunities in a country undergoing urbanization and industrialization."
+  imigracao_italiana.1.a: "Welcome, Italians!"
+
+  semana_arte_moderna.1.t: "Semana de Arte Moderna"
+  semana_arte_moderna.1.d: "A step toward the future."
+  semana_arte_moderna.1.f: "The Semana de Arte Moderna, held in February 1922 at the Municipal Theater of São Paulo, was a landmark event that revolutionized art and culture in Brazil. Organized by a group of artists and intellectuals, including Mário de Andrade, Anita Malfatti, Oswald de Andrade, and Villa-Lobos, the week aimed to break away from academic traditions and promote new artistic expressions."
+  semana_arte_moderna.1.a: "What a new world we live in."
+
+  bovespa.1.t: "Bovespa"
+  bovespa.1.d: "São Paulo Stock Exchange"
+  bovespa.1.f: "The B3, also known as Bovespa, is Brazil's stock exchange, located in São Paulo. Founded in 1890, it is one of the largest and most important stock exchanges in Latin America. In 2017, Bovespa merged with Cetip, forming B3, which now operates not only stocks but also a variety of financial assets, such as derivatives, commodities, and debt securities."
+  bovespa.1.a: "Getting richer and richer."
+
+  oswaldo_cruz.1.t: "Oswaldo Cruz"
+  oswaldo_cruz.1.d: "Founders of modern medicine in Brazil"
+  oswaldo_cruz.1.f: "Oswaldo Cruz was an important Brazilian physician and public health expert, born on August 5, 1872, in São Luís do Maranhão, and died on February 11, 1917. He is widely recognized for his contributions to public health in Brazil and for his role in eradicating infectious diseases such as yellow fever and smallpox."
+  oswaldo_cruz.1.a: "Health for the people."
+
+  imigracao_jap.1.t: "Japanese immigration."
+  imigracao_jap.1.d: "Sino-Brazilian culture."
+  imigracao_jap.1.f: "The first wave of Japanese immigration began in 1908, when the ship Kasato Maru arrived at the Port of Santos, bringing around 800 immigrants. The main motivation for this migration was the search for better living conditions, as Japan was facing issues such as overpopulation and economic crises."
+  imigracao_jap.1.a: "Welcome, Japanese people."
+
+  academia_brasileira_letras.1.t: "Academia Brasileira de Letras"
+  academia_brasileira_letras.1.d: "The beauty of our language."
+  academia_brasileira_letras.1.f: "The Academia Brasileira de Letras was founded by a group of intellectuals, including prominent figures like Machado de Assis who served as its first president and one of the greatest writers in Brazilian and Portuguese literature, if the the greates along with Camões. The idea was to establish an institution that could serve as a forum for literary discussions and a space for the appreciation of literature and the Portuguese language."
+  academia_brasileira_letras.1.a: "Culture of our language."
+
+  revolta_vacina.1.t: "Revolta da Vacina"
+  revolta_vacina.1.d: "Vaccination by force."
+  revolta_vacina.1.f: "At the beginning of the 20th century, the city of Rio de Janeiro faced a severe smallpox epidemic, which was causing high mortality rates. The government, under the leadership of public health expert Oswaldo Cruz, implemented mandatory vaccination as part of an effort to control the disease and improve the health conditions of the population. The vaccination campaign included strict measures, such as forced vaccination and penalties for those who refused to be vaccinated."
+  revolta_vacina.1.a: "Mandatory vaccination."
+  revolta_vacina.1.b: "The people have the freedom to choose."
+
+  carlos_chagas.1.t: "Carlos Chagas"
+  carlos_chagas.1.d: "One of the great scientists."
+  carlos_chagas.1.f: "Carlos Chagas' greatest contribution occurred in 1909 when he discovered the disease that bears his name, Chagas disease. During an expedition in Lassance, Minas Gerais, he identified the protozoan Trypanosoma cruzi, the causative agent of the disease, and its vector, known as the kissing bug. Chagas not only described the disease but also established a complete cycle of infection, including the clinical form of the disease, modes of transmission, and prevention. He was one of the few, if not the only, to document the entire cycle of a disease."
+  carlos_chagas.1.a: "Health for the people."
+
+  coluna_prestes.1.t: "Coluna Prestes"
+  coluna_prestes.1.d: "Changes on the horizon."
+  coluna_prestes.1.f: "AThe Prestes Column was an important political and military resistance movement that took place in Brazil between 1924 and 1927. Led by Lieutenant Luís Carlos Prestes, the column consisted of a series of military expeditions that traveled through the interior of the country, aiming to combat corruption and the repression of the government of the time, which was dominated by the so-called coffee and milk politics."
+  coluna_prestes.1.a: "Forward, workers!"
+
+  codigo_civil.1.t: "Código Civil"
+  codigo_civil.1.d: "The first Brazilian Civil Code."
+  codigo_civil.1.f: "Before the 1916 Code, Brazil used the Filipinas Ordinances, a set of laws from the colonial period. With the growth of Brazilian society and the need for modernizing the laws, there arose a demand for a new code that would reflect the social and economic realities of the time."
+  codigo_civil.1.a: "New landmark in legislation."

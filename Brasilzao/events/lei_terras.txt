@@ -1,0 +1,62 @@
+﻿namespace = lei_terras
+
+lei_terras.1 = {
+    type = country_event
+
+    title = lei_terras.1.t
+    desc = lei_terras.1.d
+    flavor = lei_terras.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/southamerica_aristocrats.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1850.9.18
+        game_date <= 1850.10.18
+        NOT = {
+            has_variable = lei_terras_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = lei_terras_u
+        }
+    }
+
+    option = {
+        
+        name = lei_terras.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = s_lei_terras_m
+        }
+        add_modifier = {
+            name = s_lei_terras_apr_m
+            months = 60
+            is_decaying = yes
+        }
+    }
+    option = {
+        name = lei_terras.1.b
+        default_option = no
+
+        add_modifier = {
+            name = n_lei_terras_m
+        }
+        add_modifier = {
+            name = n_lei_terras_apr_m
+            months = 60
+            is_decaying = yes
+        }
+    }
+}

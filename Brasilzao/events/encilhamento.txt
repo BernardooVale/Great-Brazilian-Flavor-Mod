@@ -1,0 +1,53 @@
+﻿namespace = encilhamento
+
+encilhamento.1 = {
+    type = country_event
+
+    title = encilhamento.1.t
+    desc = encilhamento.1.d
+    flavor = encilhamento.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/southamerica_factory_opening.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1890.1.17
+        game_date <= 1890.2.17
+        NOT = {
+            has_variable = encilhamento_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = encilhamento_u
+        }
+    }
+
+    option = {
+        name = encilhamento.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = s_encilhamento_m
+            months = 24
+        }
+    }
+    option = {
+        name = encilhamento.1.b
+        default_option = no
+
+        add_modifier = {
+            name = n_encilhamento_m
+            months = 24
+        }
+    }
+}

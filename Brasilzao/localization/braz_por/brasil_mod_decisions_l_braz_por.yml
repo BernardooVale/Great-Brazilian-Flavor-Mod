@@ -1,0 +1,97 @@
+﻿l_braz_por:
+ 
+ guerra_cisplatina_decisao: "Reconquista da Cisplatina"
+ guerra_cisplatina_decisao_desc: "A província da Cisplatina é nossa por direito"
+ guerra_cisplatina_decisao_tooltip: "Adiciona um casus belli ao Brasil para retormar o estado do Uruguai"
+
+ conquista_cisplatina: "Conquistamos a Cisplatina"
+ conquista_cisplatina_desc: "Agora ela está onde nunca deveria ter saído"
+ conquista_cisplatina_tooltip: "Incorpora o estado do Uruguai e assimila a população em brasileira"
+
+ controle_total_parana: "Conquista dos rios"
+ controle_total_parana_desc: "Temos que ter controle total sob a Bacia do Paraná"
+ controle_total_parana_tooltip: "Adiciona um casus belli ao Brasil para retormar o estado de Corrientes"
+
+ controle_foz_rio_parana: "Foz do Paraná"
+ controle_foz_rio_parana_desc: "Conseguimos conquistar a foz do paraná, nossos produtos podem passar livremente"
+ controle_foz_rio_parana_tooltip: "Adiciona infraestrutura para uma série de estados"
+
+ colegio_pedro_segundo: "Colégio Pedro II"
+ colegio_pedro_segundo_desc: "Devemos educar as nossas crianças em nome do Imperador"
+ colegio_pedro_segundo_tooltip: "Aumenta o acesso à educação no estado do Rio de Janeiro"
+
+ ministerio_obras: "Ministério de Obras"
+ ministerio_obras_desc: "Precisamos de construir a nossa nação"
+ ministerio_obras_tooltip: "Aumenta o bonus de construção em todo país"
+
+ palacio_itamaraty: "Palácio do Itamaraty"
+ palacio_itamaraty_desc: "O Brasil é símbolo da diplomacia global"
+ palacio_itamaraty_tooltip: "Aumenta influência e velocidade de melhorar relações"
+
+ gabinete_portugues_leitura_rio: "Gabinete Português de Leitura do Rio"
+ gabinete_portugues_leitura_rio_desc: "Biblioteca para o povo carioca"
+ gabinete_portugues_leitura_rio_tooltip: "Aumenta o acesso à educação no estado"
+
+ gabinete_portugues_leitura_bahia: "Gabinete Português de Leitura da Bahia"
+ gabinete_portugues_leitura_bahia_desc: "Biblioteca para o povo baiano"
+ gabinete_portugues_leitura_bahia_tooltip: "Aumenta o acesso à educação no estado"
+
+ gabinete_portugues_leitura_pernambuco: "Gabinete Português de Leitura de Pernambuco"
+ gabinete_portugues_leitura_pernambuco_desc: "Biblioteca para o povo pernambucano"
+ gabinete_portugues_leitura_pernambuco_tooltip: "Aumenta o acesso à educação no estado"
+
+ ufop: "Universidade Federal de Ouro Preto"
+ ufop_desc: "Precisamos de produzir conhecimento na extração de minerais"
+ ufop_tooltip: "Aumenta o acesso à educação no estado e produtividade das minas"
+
+ ufmg: "Universidade Federal de Minas Gerais"
+ ufmg_desc: "A melhor federal do país"
+ ufmg_tooltip: "Aumenta o acesso à educação no estado e pesquisa de produção"
+
+ usp: "Universidade São Paulo"
+ usp_desc: "A melhor faculdade do hemisfério Sul e da América Latina"
+ usp_tooltip: "Aumenta o acesso à educação no estado e pesquisa"
+
+ central_brasil: "Central do Brasil"
+ central_brasil_desc: "Uma estação para conectar a capital com o resto do país"
+ central_brasil_tooltip: "Aumenta infraestrutura no estado"
+
+ central_bh: "Estação Central de Belo Horizonte"
+ central_bh_desc: "Uma estação para conectar Minas com a capital"
+ central_bh_tooltip: "Aumenta infraestrutura no estado"
+
+ estrada_real: "Estrada Real"
+ estrada_real_desc: "A Estrada Real é nova, mas o ouro é o mesmo"
+ estrada_real_tooltip: "Aumenta infraestrutura nos estados e a produção de ouro em Minas"
+
+ estacao_luz: "Estação da Luz"
+ estacao_luz_desc: "Uma estação para conectar São Paulo com a capital"
+ estacao_luz_tooltip: "Aumenta infraestrutura no estado"
+
+ caixa: "Caixa"
+ caixa_desc: "O banco do povo"
+ caixa_tooltip: "Menos juros"
+
+ arquivos_museu_nacional: "Arquivos do Museu Nacional"
+ arquivos_museu_nacional_desc: "A primeira revista científica do Brasil"
+ arquivos_museu_nacional_tooltip: "Mais pesquisa"
+
+ diario_oficial: "Diário Oficial"
+ diario_oficial_desc: "O Diário Oficial é um jornal do governo para anunciar decisões e mudanças"
+ diario_oficial_tooltip: "Menor custo para decretos"
+
+ tribunal_contas: "Tribunal de Contas da União"
+ tribunal_contas_desc: "O estado deve prestar contas para com a sociedade"
+ tribunal_contas_tooltip: "Mais burocracia"
+
+ bondinho: "Bondinho do Pão de Açúcar"
+ bondinho_desc: "A vista panorâmica mais linda do mundo"
+ bondinho_tooltip: "Mais atração de imigrantes"
+
+ ministerio_edu_saude: "Ministério da Educação e da Saúde"
+ ministerio_edu_saude_desc: "O governo deve oferecer educação e saúde de qualidade para seus cidadãos"
+ ministerio_edu_saude_tooltip: "Mais escolaridade e menos mortalidade"
+
+ reforma_agraria: "Reforma Agrária"
+ reforma_agraria_desc: "Somente uma reforma fundiária resolverá os problemas estruturais do país"
+ reforma_agraria_tooltip: "Retira a penalidade de ex-escravos"

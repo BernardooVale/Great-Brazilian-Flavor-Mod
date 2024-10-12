@@ -1,0 +1,43 @@
+﻿namespace = coluna_prestes
+
+coluna_prestes.1 = {
+    type = country_event
+
+    title = coluna_prestes.1.t
+    desc = coluna_prestes.1.d
+    flavor = coluna_prestes.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/southamerica_war_civilians.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1924.10.28
+        game_date <= 1924.11.28
+        NOT = {
+            has_variable = coluna_prestes_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = coluna_prestes_u
+        }
+    }
+
+    option = {
+        name = coluna_prestes.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = coluna_prestes_m
+        }
+    }
+}

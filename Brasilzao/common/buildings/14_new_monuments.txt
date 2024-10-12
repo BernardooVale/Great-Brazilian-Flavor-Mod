@@ -1,0 +1,101 @@
+﻿building_ouro_preto = {
+	building_group = bg_monuments
+	texture = "gfx/interface/icons/building_icons/etchmiadzin.dds"
+	expandable = no
+	buildable = no
+	downsizeable = no
+	unique = yes
+	locator = "ouro_preto_locator"
+	
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_3x3_entity" }
+	entity_constructed = { "wonder_etchmiadzin_01_entity"}
+	
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 6
+	}
+	
+	production_method_groups = {
+		pmg_base_building_ouro_preto
+	}
+	
+	possible = {
+		state_region = s:STATE_MINAS_GERAIS
+	}
+
+	required_construction = construction_cost_monument
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	ai_value = 10000
+}
+
+building_teatro_amazonas = {
+	building_group = bg_monuments
+	texture = "gfx/interface/icons/building_icons/antwerpen_centraal.dds"
+	expandable = no
+	downsizeable = no
+	unique = yes
+	locator = "teatro_amazonas_locator"
+	
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "wonder_big_ben_01_entity"}
+	
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+	
+	production_method_groups = {
+		pmg_base_building_teatro_amazonas
+	}
+
+	unlocking_technologies = { 
+		rubber_mastication
+	}
+
+	possible = {
+		state_region = s:STATE_AMAZONAS
+	}
+	
+	required_construction = construction_cost_monument
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+	
+	ai_value = 10000
+}
+
+building_brasilia = {
+	building_group = bg_monuments
+	texture = "gfx/interface/icons/building_icons/brasilia.dds"
+	expandable = no
+	downsizeable = no
+	unique = yes
+	locator = "brasilia_locator"
+	
+	entity_not_constructed = { }
+	entity_under_construction = { "building_construction_2x2_entity" }
+	entity_constructed = { "wonder_big_ben_01_entity"}
+	
+	city_gfx_interactions = {
+		clear_size_area = yes
+		size = 2
+	}
+	
+	production_method_groups = {
+		pmg_base_building_brasilia
+	}
+
+	unlocking_technologies = { 
+		central_planning
+	}
+
+	possible = {
+		state_region = s:STATE_GOIAS
+	}
+	
+	required_construction = construction_cost_monument
+	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+	
+	ai_value = 10000
+}

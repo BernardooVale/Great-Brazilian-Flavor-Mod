@@ -1,0 +1,44 @@
+﻿namespace = semana_arte_moderna
+
+semana_arte_moderna.1 = {
+    type = country_event
+
+    title = semana_arte_moderna.1.t
+    desc = semana_arte_moderna.1.d
+    flavor = semana_arte_moderna.1.f
+
+    event_image = {
+        video = "gfx/event_pictures/unspecific_world_fair.bk2"
+    }
+    icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        game_date >= 1922.12.13
+        game_date <= 1923.1.13
+        NOT = {
+            has_variable = semana_arte_moderna_u
+        }
+    }
+
+    immediate = {
+        set_variable = {
+            name = semana_arte_moderna_u
+        }
+    }
+
+    option = {
+        name = semana_arte_moderna.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = semana_arte_moderna_m
+            months = 72
+        }
+    }
+}

@@ -1,0 +1,45 @@
+﻿namespace = araujo_lima
+
+araujo_lima.1 = {
+    type = country_event
+
+    title = araujo_lima.1.t
+    desc = araujo_lima.1.d
+    flavor = araujo_lima.1.f
+
+    event_image = {
+        video = "votp_monarch_holding_court"
+    }
+    icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+    on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+    duration = 2
+
+    trigger = {
+        exists = c:BRZ
+        root = c:BRZ
+        NOT = {
+            has_variable = regencia_araujo_lima_u
+        }
+        game_date >= 1838.1.1
+        game_date <= 1838.2.2
+        has_law = law_type:law_monarchy	
+    }
+
+    immediate = {
+        set_variable = {
+            name = regencia_araujo_lima_u
+        }
+    }
+
+    option = {
+        name = araujo_lima.1.a
+        default_option = yes
+
+        add_modifier = {
+            name = regencia_araujo_lima_m
+            months = 31
+        }
+    }
+}
