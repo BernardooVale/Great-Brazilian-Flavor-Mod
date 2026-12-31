@@ -17,13 +17,7 @@ cafe_com_leite.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1898.1.1
-        game_date <= 1898.2.2
-        NOT = {
-            has_variable = cafe_com_leite_u
-        }
+        #je
     }
 
     immediate = {

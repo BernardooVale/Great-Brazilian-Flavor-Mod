@@ -1,0 +1,433 @@
+# Aberdeen Act - GBR (kept limited to dlc008)
+je_aberdeen_act = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	group = je_group_historical_content
+	dlc = dlc008
+
+	activation_description = {
+		always = yes
+	}
+
+	immediate = {
+		c:BRZ ?= {
+			save_scope_as = brazil_scope
+		}
+	}
+
+	scripted_button = je_aberdeen_act_button
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			c:BRZ ?= {
+				NOT = {
+					has_law_or_variant = law_type:law_slave_trade
+				}
+			}
+		}
+		effect = {
+			trigger_event = { id = brazilian_slavery.1 }
+			show_as_tooltip = {
+				if = {
+					limit = {
+						has_modifier = brazilian_slave_trade_modifier
+					}
+					remove_modifier = brazilian_slave_trade_modifier
+				}
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					c:BRZ ?= { has_law = law_type:law_eusebio_queiros }
+				}
+				random_list = {
+					95 = {}
+					4 = { trigger_event = { id = brazilian_slavery.2 } }
+					1 = { trigger_event = { id = brazilian_slavery.4 } }
+				}
+			}
+			else = {
+				random_list = {
+					85 = {}
+					10 = { trigger_event = { id = brazilian_slavery.2 } }
+					5 = { trigger_event = { id = brazilian_slavery.4 } }
+				}
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			NOT = {
+				has_law_or_variant = law_type:law_slavery_banned
+			}
+		}
+		effect = {
+			je_aberdeen_act_cleanup = yes
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			NOT = {
+				exists = c:BRZ
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_modifier = brazilian_slave_trade_modifier
+				}
+				hidden_effect = {
+					remove_modifier = brazilian_slave_trade_modifier
+				}
+			}
+			je_aberdeen_act_cleanup = yes
+		}
+	}
+
+	timeout = 18250 # 50 Years
+
+	outcome = {
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+		flags = { timeout }
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
+		effect = {
+			je_aberdeen_act_cleanup = yes
+		}
+	}
+
+	weight = 1000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# Reworked Abolition of Slavery - BRZ (no DLC lock)
+je_matter_of_slavery = {
+	icon = "gfx/interface/icons/law_icons/slave_trade.dds"
+
+	group = je_group_brazil
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = brz_abolitionist_pressure_bar
+
+	immediate = {
+		c:GBR ?= {
+			save_scope_as = britain_scope
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					c:BRZ ?= this
+					NOT = { has_journal_entry = je_brazilian_landowners_pressure }
+					NOT = { has_law_or_variant = law_type:law_slavery_banned }
+				}
+				add_journal_entry = {
+					type = je_brazilian_landowners_pressure
+				}
+			}
+			if = {
+				limit = {
+					c:BRZ ?= this
+					has_law = law_type:law_monarchy
+					NOT = { has_variable = brz_slavery_rework_init_var }
+				}
+				activate_law = law_type:law_poder_moderador
+			}
+			if = {
+				limit = {
+					c:BRZ ?= this
+					has_law = law_type:law_tenant_farmers
+					NOT = { has_variable = brz_slavery_rework_init_var }
+				}
+				activate_law = law_type:law_sesmarias
+			}
+			if = {
+				limit = {
+					c:BRZ ?= this
+					NOT = { has_variable = brz_slavery_rework_init_var }
+				}
+				set_variable = brz_slavery_rework_init_var
+				ig:ig_landowners ?= {
+					if = {
+						limit = { has_ideology = ideology:ideology_pro_slavery }
+						remove_ideology = ideology_pro_slavery
+					}
+					add_ideology = ideology_brazilian_slavocrat
+				}
+			}
+		}
+	}
+
+	scripted_button = brz_eusebio_queiros_button
+	scripted_button = brz_ventre_livre_button
+	scripted_button = brz_sexagenarios_button
+	scripted_button = golden_law_button
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			has_law_or_variant = law_type:law_slavery_banned
+			has_revolution = no
+		}
+		effect = {
+			hidden_effect = {
+				remove_modifier = unrestricted_slave_trade_modifier
+				remove_modifier = restricted_slave_trade_modifier
+				remove_modifier = brz_abolition_tier_2
+				remove_modifier = brz_abolition_tier_3
+				remove_modifier = brz_abolition_tier_4
+				remove_modifier = brz_abolition_tier_5
+				remove_variable = brz_ventre_livre_active_var
+				remove_variable = brz_sexagenarios_active_var
+				every_interest_group = {
+					limit = { has_modifier = restricted_slave_trade_ig_modifier }
+					remove_modifier = restricted_slave_trade_ig_modifier
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_law = law_type:law_slave_trade }
+					NOT = { has_variable = brz_lei_de_terras_offered_var }
+					NOT = { has_variable = brz_lei_de_terras_decided_var }
+				}
+				set_variable = brz_lei_de_terras_offered_var
+				trigger_event = {
+					id = brz_slavery_mod.1
+					days = 7
+					popup = yes
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_journal_entry = je_brz_post_abolition_immigration }
+				}
+				add_journal_entry = {
+					type = je_brz_post_abolition_immigration
+				}
+			}
+			trigger_event = { id = brz_slavery_mod.2 popup = yes }
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			hidden_effect = {
+				remove_modifier = brz_abolition_tier_2
+				remove_modifier = brz_abolition_tier_3
+				remove_modifier = brz_abolition_tier_4
+				remove_modifier = brz_abolition_tier_5
+
+				if = {
+					limit = {
+						scope:journal_entry = {
+							"scripted_bar_progress(brz_abolitionist_pressure_bar)" >= 80
+						}
+					}
+					add_modifier = brz_abolition_tier_5
+				}
+				else_if = {
+					limit = {
+						scope:journal_entry = {
+							"scripted_bar_progress(brz_abolitionist_pressure_bar)" >= 60
+						}
+					}
+					add_modifier = brz_abolition_tier_4
+				}
+				else_if = {
+					limit = {
+						scope:journal_entry = {
+							"scripted_bar_progress(brz_abolitionist_pressure_bar)" >= 40
+						}
+					}
+					add_modifier = brz_abolition_tier_3
+				}
+				else_if = {
+					limit = {
+						scope:journal_entry = {
+							"scripted_bar_progress(brz_abolitionist_pressure_bar)" >= 20
+						}
+					}
+					add_modifier = brz_abolition_tier_2
+				}
+
+				if = {
+					limit = {
+						NOT = { has_law = law_type:law_slave_trade }
+						NOT = { has_variable = brz_lei_de_terras_offered_var }
+						NOT = { has_variable = brz_lei_de_terras_decided_var }
+					}
+					set_variable = brz_lei_de_terras_offered_var
+					trigger_event = {
+						id = brz_slavery_mod.1
+						days = 3
+						popup = yes
+					}
+				}
+
+				if = {
+					limit = {
+						NOT = { has_variable = brz_landowner_ideology_shifted_var }
+						has_law = law_type:law_eusebio_queiros
+						has_variable = brz_ventre_livre_active_var
+						has_variable = brz_sexagenarios_active_var
+					}
+					set_variable = brz_landowner_ideology_shifted_var
+					trigger_event = {
+						id = brz_slavery_mod.9
+						days = 3
+						popup = yes
+					}
+				}
+
+				if = {
+					limit = {
+						NOT = { has_variable = brz_eusebio_unlocked_var }
+						scope:journal_entry = {
+							"scripted_bar_progress(brz_abolitionist_pressure_bar)" >= 40
+						}
+					}
+					set_variable = brz_eusebio_unlocked_var
+				}
+			}
+		}
+
+		random_events = {
+			90 = 0
+			10 = brazilian_slavery.8 # Slaves Refuse to Work
+			10 = brazilian_slavery.9 # Slave Sabotage
+			10 = brazilian_slavery.10 # Slave Escape
+			15 = brz_slavery_mod.3 # Seasonal Interprovincial Slave Trade
+			8 = brz_slavery_mod.4 # Subtle Urban Manumission
+			15 = brz_slavery_mod.5 # Provincial Abolition
+		}
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_brazilian_slavery_informal_trade
+				trigger = {
+					has_law = law_type:law_slave_trade
+				}
+			}
+			triggered_desc = {
+				desc = je_brazilian_slavery_suppressed_trade
+				trigger = {
+					has_law = law_type:law_eusebio_queiros
+				}
+			}
+			triggered_desc = {
+				desc = je_brazilian_slavery_banned_trade
+				trigger = {
+					OR = {
+						has_law_or_variant = law_type:law_colonial_slavery
+						has_law_or_variant = law_type:law_legacy_slavery
+					}
+				}
+			}
+		}
+	}
+
+	weight = 1000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# Separate JE for Landowner Pressure (clean spacing/padding & clear UI)
+je_brazilian_landowners_pressure = {
+	icon = "gfx/interface/icons/ig_icons/landowners.dds"
+
+	group = je_group_brazil
+
+	scripted_progress_bar = brz_landowner_pressure_bar
+
+	is_shown_when_inactive = {
+		c:BRZ ?= this
+		NOT = { has_law_or_variant = law_type:law_slavery_banned }
+	}
+
+	possible = {
+		c:BRZ ?= this
+		NOT = { has_law_or_variant = law_type:law_slavery_banned }
+	}
+
+	complete = {
+		has_law_or_variant = law_type:law_slavery_banned
+	}
+
+	on_complete = {
+		hidden_effect = {
+			remove_modifier = brz_landowner_tier_2
+			remove_modifier = brz_landowner_tier_3
+			remove_modifier = brz_landowner_tier_4
+			remove_modifier = brz_landowner_tier_5
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			hidden_effect = {
+				remove_modifier = brz_landowner_tier_2
+				remove_modifier = brz_landowner_tier_3
+				remove_modifier = brz_landowner_tier_4
+				remove_modifier = brz_landowner_tier_5
+
+				if = {
+					limit = {
+						scope:journal_entry = {
+							"scripted_bar_progress(brz_landowner_pressure_bar)" >= 80
+						}
+					}
+					add_modifier = brz_landowner_tier_5
+				}
+				else_if = {
+					limit = {
+						scope:journal_entry = {
+							"scripted_bar_progress(brz_landowner_pressure_bar)" >= 60
+						}
+					}
+					add_modifier = brz_landowner_tier_4
+				}
+				else_if = {
+					limit = {
+						scope:journal_entry = {
+							"scripted_bar_progress(brz_landowner_pressure_bar)" >= 40
+						}
+					}
+					add_modifier = brz_landowner_tier_3
+				}
+				else_if = {
+					limit = {
+						scope:journal_entry = {
+							"scripted_bar_progress(brz_landowner_pressure_bar)" >= 20
+						}
+					}
+					add_modifier = brz_landowner_tier_2
+				}
+			}
+		}
+	}
+
+	weight = 999
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

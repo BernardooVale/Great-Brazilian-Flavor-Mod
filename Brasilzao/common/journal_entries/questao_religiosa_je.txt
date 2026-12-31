@@ -1,0 +1,40 @@
+questao_religiosa_je = {
+	
+	group = je_group_brmod
+	
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	
+	complete = {
+		has_variable = questao_religiosa_u
+	}
+	
+	on_complete = {}
+	
+	is_shown_when_inactive = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1872.3.3
+	}
+	
+	possible = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1872.3.3
+        game_date <= 1872.4.3
+	}
+	
+	invalid = {
+		game_date > 1872.5.3
+	}
+	
+	immediate = {
+		trigger_event = {
+			id = questao_religiosa.1
+			days = 0
+			popup = yes
+		}
+	}
+	
+	should_be_pinned_by_default = no
+	can_revolution_inherit = yes
+}

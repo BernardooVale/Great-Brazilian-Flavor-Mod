@@ -1,0 +1,142 @@
+# Great Brazilian Flavor Mod - South America State Traits (v1.15.* compatible)
+# Contains only modified vanilla traits and new mod traits.
+
+REPLACE_OR_CREATE:state_trait_orinoco_river = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+
+	modifier = {
+		state_infrastructure_add = 20
+		building_group_bg_oil_extraction_throughput_add = 0.1
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_uruguay_river = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+
+	modifier = {
+		state_infrastructure_add = 20
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_paraiba_valley = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+
+	modifier = {
+		state_infrastructure_add = 20
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_sao_francisco_river = {
+	icon = "gfx/interface/icons/state_trait_icons/river.dds"
+
+	modifier = {
+		state_infrastructure_add = 20
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_sertao = {
+	icon = "gfx/interface/icons/state_trait_icons/dry_climate.dds"
+
+	modifier = {
+		building_group_bg_ranching_throughput_add = 0.1
+		state_infrastructure_add = -5
+		building_group_bg_agriculture_throughput_add = -0.05
+		building_group_bg_plantations_throughput_add = -0.05
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_mata_atlantica = {
+	icon = "gfx/interface/icons/state_trait_icons/tropical_climate.dds"
+
+	modifier = {
+		building_sugar_plantation_throughput_add = 0.2
+		building_group_bg_logging_throughput_add = 0.1
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_cerrado = {
+	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+
+	modifier = {
+		building_group_bg_agriculture_throughput_add = 0.2
+		building_group_bg_plantations_throughput_add = 0.2
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_baia_de_guanabara = {
+	icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+
+	modifier = {
+		building_shipyard_throughput_add = 0.1
+		building_port_throughput_add = 0.1
+		state_trade_capacity_mult = 0.15
+		state_building_naval_fortification_max_level_add = 10
+		state_market_access_price_impact = 0.05
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_baia_de_todos_santos = {
+	icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+
+	modifier = {
+		building_shipyard_throughput_add = 0.05
+		building_port_throughput_add = 0.05
+		state_trade_capacity_mult = 0.07
+		state_building_naval_fortification_max_level_add = 5
+		state_market_access_price_impact = 0.05
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_baia_de_santos = {
+	icon = "gfx/interface/icons/state_trait_icons/natural_harbors.dds"
+
+	modifier = {
+		building_shipyard_throughput_add = 0.1
+		building_port_throughput_add = 0.1
+		state_trade_capacity_mult = 0.15
+		state_building_naval_fortification_max_level_add = 10
+		state_market_access_price_impact = 0.05
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_cataratas_iguacu = {
+	icon = "gfx/interface/icons/state_trait_icons/waterfall.dds"
+
+	modifier = {
+		goods_output_electricity_mult = 0.2
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_serra_mantiqueira = {
+	icon = "gfx/interface/icons/state_trait_icons/mountain.dds"
+
+	modifier = {
+		state_infrastructure_mult = -0.05
+		state_trade_advantage_mult = -0.05
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_planalto_central = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_grazing.dds"
+
+	modifier = {
+		building_group_bg_ranching_throughput_add = 0.2
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_serra_do_curral = {
+	icon = "gfx/interface/icons/state_trait_icons/resources_ore.dds"
+
+	modifier = {
+		building_iron_mine_throughput_add = 0.2
+		state_trade_advantage_mult = -0.02
+	}
+}
+
+REPLACE_OR_CREATE:state_trait_vale_andes_pacifico = {
+	icon = "gfx/interface/icons/state_trait_icons/good_soils.dds"
+
+	modifier = {
+		building_vineyard_throughput_add = 0.2
+	}
+}

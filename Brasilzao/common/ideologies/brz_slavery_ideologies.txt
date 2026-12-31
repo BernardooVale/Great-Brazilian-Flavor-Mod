@@ -1,0 +1,13 @@
+# Brazilian Landowners' slavery ideology: resists moving to Legacy Slavery
+ideology_brazilian_slavocrat = {
+	icon = "gfx/interface/icons/ideology_icons/slaver.dds"
+
+	lawgroup_slavery = {
+		law_slave_trade = strongly_approve
+		law_eusebio_queiros = approve
+		law_legacy_slavery = disapprove
+		law_colonial_slavery = neutral
+		law_debt_slavery = approve
+		law_slavery_banned = strongly_disapprove
+	}
+}

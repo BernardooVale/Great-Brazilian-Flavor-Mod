@@ -17,13 +17,7 @@ questao_religiosa.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1872.3.3
-        game_date <= 1872.4.3
-        NOT = {
-            has_variable = questao_religiosa_u
-        }
+        #je
     }
 
     immediate = {

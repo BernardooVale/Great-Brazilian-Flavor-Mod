@@ -1,5 +1,4 @@
-﻿
-guerra_cisplatina_decisao = {
+﻿guerra_cisplatina_decisao = {
 
     is_shown = {
         exists = c:BRZ
@@ -32,7 +31,7 @@ guerra_cisplatina_decisao = {
     }
 
     ai_chance = {
-		base = 100
+		value = 1000
 	}
 
 }
@@ -79,7 +78,7 @@ conquista_cisplatina = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
 }
 
@@ -121,7 +120,7 @@ controle_total_parana = {
     }
 
     ai_chance = {
-		base = 100
+		value = 1000
 	}
 
 }
@@ -162,7 +161,7 @@ controle_foz_rio_parana = {
         s:STATE_GOIAS = {
             add_state_trait = state_trait_parana_river
         }
-        s:STATE_MATO_GROSSO_DO_SUL = {
+        s:STATE_MATO_GROSSO = {
             add_state_trait = state_trait_parana_river
         }
         s:STATE_PARANA = {
@@ -177,9 +176,9 @@ controle_foz_rio_parana = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
-}	
+}
 
 colegio_pedro_segundo = {
 
@@ -216,7 +215,7 @@ colegio_pedro_segundo = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
 }
 
@@ -250,7 +249,7 @@ ministerio_obras = {
     }
 
     ai_chance = {
-		base = 100
+		value = 1000
 	}
 
 }
@@ -290,7 +289,7 @@ gabinete_portugues_leitura_rio = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
 }
 
@@ -330,7 +329,7 @@ gabinete_portugues_leitura_pernambuco = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
 }
 
@@ -370,7 +369,7 @@ gabinete_portugues_leitura_bahia = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
 }
 
@@ -411,7 +410,7 @@ ufop = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
 }
 
@@ -451,7 +450,7 @@ ufmg = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
 }
 
@@ -491,7 +490,7 @@ usp = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
 }
 
@@ -520,7 +519,7 @@ palacio_itamaraty = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
 }
 
@@ -565,7 +564,7 @@ central_brasil = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
 }
 
@@ -610,7 +609,7 @@ central_bh = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
 }
 
@@ -630,13 +629,6 @@ estrada_real = {
     }
 
     when_taken = {
-
-        if = {
-			limit = {
-				has_journal_entry = je_pedro_brazil
-			}
-			add_pedropoint_effect = 10
-		}
 
         random_scope_state = {
             limit = {
@@ -665,7 +657,7 @@ estrada_real = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
 }
 
@@ -710,7 +702,7 @@ estacao_luz = {
     }
 
     ai_chance = {
-        base = 100
+        value = 1000
     }
 }
 
@@ -737,7 +729,7 @@ caixa = {
     }
 
     ai_chance = {
-		base = 100
+		value = 1000
 	}
 }
 
@@ -772,7 +764,7 @@ diario_oficial = {
     }
 
     ai_chance = {
-		base = 100
+		value = 1000
 	}
 }
 
@@ -789,7 +781,7 @@ arquivos_museu_nacional = {
             any_scope_state = {
                 state_region = s:STATE_RIO_DE_JANEIRO
                 any_scope_building = {
-                    is_building_type = building_arts_academy	
+                    is_building_type = building_art_academy	
                     level >= 5
                 }
             }
@@ -809,7 +801,7 @@ arquivos_museu_nacional = {
     }
 
     ai_chance = {
-		base = 100
+		value = 1000
 	}
 }
 
@@ -846,7 +838,7 @@ tribunal_contas = {
     }
 
     ai_chance = {
-		base = 100
+		value = 1000
 	}
 }
 
@@ -879,7 +871,7 @@ bondinho = {
     }
 
     ai_chance = {
-		base = 100
+		value = 1000
 	}
 }
 
@@ -915,7 +907,7 @@ ministerio_edu_saude = {
     }
 
     ai_chance = {
-		base = 100
+		value = 1000
 	}
 }
 
@@ -929,7 +921,10 @@ reforma_agraria = {
     }
 
     possible = {
-            has_law	= law_type:law_homesteading
+        OR = {
+            has_law = law_type:law_homesteading
+            has_law = law_type:law_collectivized_agriculture
+        }
     }
 
     when_taken = {
@@ -946,6 +941,6 @@ reforma_agraria = {
     }
 
     ai_chance = {
-		base = 100
+		value = 1000
 	}
 }

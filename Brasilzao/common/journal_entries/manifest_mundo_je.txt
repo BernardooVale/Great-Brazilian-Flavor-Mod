@@ -1,0 +1,40 @@
+manifest_mundo_je = {
+	
+	group = je_group_brmod
+	
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	
+	complete = {
+		has_variable = manifest_mundo_u
+	}
+	
+	on_complete = {}
+	
+	is_shown_when_inactive = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1849.1.1
+	}
+	
+	possible = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1849.1.1
+        game_date <= 1849.2.2
+	}
+	
+	invalid = {
+		game_date > 1849.3.2
+	}
+	
+	immediate = {
+		trigger_event = {
+			id = manifest_mundo.1
+			days = 0
+			popup = yes
+		}
+	}
+	
+	should_be_pinned_by_default = no
+	can_revolution_inherit = yes
+}

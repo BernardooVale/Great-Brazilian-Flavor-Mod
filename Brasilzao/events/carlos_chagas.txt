@@ -17,13 +17,7 @@ carlos_chagas.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1909.4.14
-        game_date <= 1909.5.14
-        NOT = {
-            has_variable = carlos_chagas_u
-        }
+        #je
     }
 
     immediate = {

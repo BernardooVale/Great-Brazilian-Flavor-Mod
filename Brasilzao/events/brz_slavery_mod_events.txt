@@ -1,0 +1,608 @@
+namespace = brz_slavery_mod
+
+# 1. Lei de Terras Negotiation Event
+brz_slavery_mod.1 = {
+	type = country_event
+	placement = root
+
+	title = brz_slavery_mod.1.t
+	desc = brz_slavery_mod.1.d
+	flavor = brz_slavery_mod.1.f
+
+	event_image = {
+		video = "southamerica_aristocrats"
+	}
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		# triggered by on_activate or button
+	}
+
+	immediate = {
+		set_variable = brz_lei_de_terras_decided_var
+	}
+
+	# Option A: Sign Lei de Terras amendment (relieves Landowners, hurts immigration & post-abolition)
+	option = {
+		name = brz_slavery_mod.1.a
+		default_option = yes
+
+		active_law:lawgroup_land_reform ?= {
+			add_amendment = {
+				type = amendment_lei_de_terras
+				sponsor = PREV.ig:ig_landowners
+				cooldown = 12
+			}
+		}
+		set_variable = brz_lei_de_terras_active_var
+		if = {
+			limit = { has_journal_entry = je_brazilian_landowners_pressure }
+			je:je_brazilian_landowners_pressure ?= {
+				add_progress = {
+					value = -25
+					name = brz_landowner_pressure_bar
+				}
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_lei_de_terras_approval_mod
+				months = 60
+			}
+		}
+		# Unlock homesteading support in Intelligentsia's Bonifácio ideology
+		if = {
+			limit = {
+				ig:ig_intelligentsia ?= {
+					has_ideology = ideology:ideology_jose_bonifacio
+				}
+			}
+			ig:ig_intelligentsia ?= {
+				remove_ideology = ideology_jose_bonifacio
+				add_ideology = ideology_jose_bonifacio_reformed
+			}
+		}
+	}
+
+	# Option B: Reject Lei de Terras (only if Landowners are weak enough)
+	option = {
+		name = brz_slavery_mod.1.b
+		trigger = {
+			OR = {
+				ig:ig_landowners ?= {
+					ig_clout < 0.25
+				}
+				AND = {
+					has_journal_entry = je_brazilian_landowners_pressure
+					je:je_brazilian_landowners_pressure ?= {
+						"scripted_bar_progress(brz_landowner_pressure_bar)" < 60
+					}
+				}
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_lei_de_terras_rejected_mod
+				months = 60
+			}
+		}
+	}
+}
+
+# 2. Abolition Financial Compensation Event (controls pedro_point loss)
+brz_slavery_mod.2 = {
+	type = country_event
+	placement = root
+
+	title = brz_slavery_mod.2.t
+	desc = brz_slavery_mod.2.d
+	flavor = brz_slavery_mod.2.f
+
+	event_image = {
+		video = "southamerica_christianity"
+	}
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		# triggered on completion of je_matter_of_slavery
+	}
+
+	# Option A: No compensation (historical - loses 1 pedro_point)
+	option = {
+		name = brz_slavery_mod.2.a
+		default_option = yes
+
+		if = {
+			limit = { has_journal_entry = je_pedro_brazil }
+			remove_pedropoint_effect = yes
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = outraged_over_golden_law_modifier
+				days = normal_modifier_time
+			}
+		}
+		add_radicals = {
+			pop_type = aristocrats
+			value = medium_radicals
+		}
+	}
+
+	# Option B: Financial compensation (heavy 5-year cost, preserves pedro_point)
+	option = {
+		name = brz_slavery_mod.2.b
+
+		add_modifier = {
+			name = brz_abolition_compensation_cost_mod
+			multiplier = money_amount_multiplier_large
+			months = 60
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_abolition_compensated_ig_mod
+				days = normal_modifier_time
+			}
+		}
+	}
+
+	after = {
+		if = {
+			limit = {
+				exists = c:BRZ
+			}
+			trigger_event = { id = brazilian_slavery.7 days = 1 popup = yes }
+		}
+	}
+}
+
+# 3. Seasonal Interprovincial Slave Trade (Northeast -> Southeast)
+brz_slavery_mod.3 = {
+	type = country_event
+	placement = scope:brz_export_state_scope
+
+	title = brz_slavery_mod.3.t
+	desc = brz_slavery_mod.3.d
+	flavor = brz_slavery_mod.3.f
+
+	event_image = {
+		video = "southamerica_slaves_night"
+	}
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 2
+	cooldown = { days = short_modifier_time }
+
+	trigger = {
+		OR = {
+			has_law = law_type:law_eusebio_queiros
+			has_law = law_type:law_legacy_slavery
+		}
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_BAHIA
+				state_region = s:STATE_PERNAMBUCO
+				state_region = s:STATE_CEARA
+				state_region = s:STATE_MARANHAO
+				state_region = s:STATE_PARAIBA
+				state_region = s:STATE_RIO_GRANDE_DO_NORTE
+				state_region = s:STATE_PIAUI
+			}
+			any_scope_pop = { is_pop_type = slaves }
+		}
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+				state_region = s:STATE_SAO_PAULO
+				state_region = s:STATE_MINAS_GERAIS
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_BAHIA
+					state_region = s:STATE_PERNAMBUCO
+					state_region = s:STATE_CEARA
+					state_region = s:STATE_MARANHAO
+					state_region = s:STATE_PARAIBA
+					state_region = s:STATE_RIO_GRANDE_DO_NORTE
+					state_region = s:STATE_PIAUI
+				}
+				any_scope_pop = { is_pop_type = slaves }
+			}
+			save_scope_as = brz_export_state_scope
+		}
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_SAO_PAULO
+					state_region = s:STATE_MINAS_GERAIS
+				}
+			}
+			save_scope_as = brz_import_state_scope
+		}
+	}
+
+	option = {
+		name = brz_slavery_mod.3.a
+		default_option = yes
+
+		scope:brz_export_state_scope = {
+			add_modifier = {
+				name = brz_interprovincial_export_mod
+				months = 24
+			}
+		}
+		scope:brz_import_state_scope = {
+			add_modifier = {
+				name = brz_interprovincial_import_mod
+				months = 24
+			}
+		}
+		if = {
+			limit = { has_journal_entry = je_matter_of_slavery }
+			je:je_matter_of_slavery ?= {
+				add_progress = {
+					value = 5
+					name = brz_abolitionist_pressure_bar
+				}
+			}
+		}
+		if = {
+			limit = { has_journal_entry = je_brazilian_landowners_pressure }
+			je:je_brazilian_landowners_pressure ?= {
+				add_progress = {
+					value = 3
+					name = brz_landowner_pressure_bar
+				}
+			}
+		}
+	}
+}
+
+# 4. Subtle Urban Manumission (Escravos de Ganho / Alforrias)
+brz_slavery_mod.4 = {
+	type = country_event
+	placement = scope:brz_urban_slave_state_scope
+
+	title = brz_slavery_mod.4.t
+	desc = brz_slavery_mod.4.d
+	flavor = brz_slavery_mod.4.f
+
+	event_image = {
+		video = "southamerica_slaves_night"
+	}
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 2
+	cooldown = { days = normal_modifier_time }
+
+	trigger = {
+		NOT = { has_law_or_variant = law_type:law_slavery_banned }
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_RIO_DE_JANEIRO
+				state_region = s:STATE_BAHIA
+				state_region = s:STATE_PERNAMBUCO
+			}
+			total_urbanization >= 5
+			any_scope_pop = { is_pop_type = slaves }
+		}
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_RIO_DE_JANEIRO
+					state_region = s:STATE_BAHIA
+					state_region = s:STATE_PERNAMBUCO
+				}
+				total_urbanization >= 5
+				any_scope_pop = { is_pop_type = slaves }
+			}
+			save_scope_as = brz_urban_slave_state_scope
+		}
+	}
+
+	option = {
+		name = brz_slavery_mod.4.a
+		default_option = yes
+
+		scope:brz_urban_slave_state_scope = {
+			random_scope_pop = {
+				limit = { is_pop_type = slaves }
+				change_poptype = pop_type:laborers
+			}
+		}
+		if = {
+			limit = { has_journal_entry = je_matter_of_slavery }
+			je:je_matter_of_slavery ?= {
+				add_progress = {
+					value = 2
+					name = brz_abolitionist_pressure_bar
+				}
+			}
+		}
+	}
+}
+
+# 5. Provincial Abolition (requires >= 70 Abolitionist Pressure + Legacy Slavery OR both amendments)
+brz_slavery_mod.5 = {
+	type = country_event
+	placement = scope:brz_prov_abol_state_scope
+
+	title = brz_slavery_mod.5.t
+	desc = brz_slavery_mod.5.d
+	flavor = brz_slavery_mod.5.f
+
+	event_image = {
+		video = "southamerica_slave_chains"
+	}
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+	cooldown = { days = normal_modifier_time }
+
+	trigger = {
+		has_journal_entry = je_matter_of_slavery
+		je:je_matter_of_slavery ?= {
+			"scripted_bar_progress(brz_abolitionist_pressure_bar)" >= 70
+		}
+		OR = {
+			has_law_or_variant = law_type:law_legacy_slavery
+			AND = {
+				has_variable = brz_ventre_livre_active_var
+				has_variable = brz_sexagenarios_active_var
+			}
+		}
+		any_scope_state = {
+			NOT = { has_variable = brz_state_abolished_var }
+			any_scope_pop = { is_pop_type = slaves }
+		}
+	}
+
+	immediate = {
+		# Prefer Ceará / Amazonas if eligible, otherwise any state with slaves not yet abolished
+		if = {
+			limit = {
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_CEARA
+						state_region = s:STATE_AMAZONAS
+					}
+					NOT = { has_variable = brz_state_abolished_var }
+					any_scope_pop = { is_pop_type = slaves }
+				}
+			}
+			random_scope_state = {
+				limit = {
+					OR = {
+						state_region = s:STATE_CEARA
+						state_region = s:STATE_AMAZONAS
+					}
+					NOT = { has_variable = brz_state_abolished_var }
+					any_scope_pop = { is_pop_type = slaves }
+				}
+				save_scope_as = brz_prov_abol_state_scope
+			}
+		}
+		else = {
+			random_scope_state = {
+				limit = {
+					NOT = { has_variable = brz_state_abolished_var }
+					any_scope_pop = { is_pop_type = slaves }
+				}
+				save_scope_as = brz_prov_abol_state_scope
+			}
+		}
+		scope:brz_prov_abol_state_scope = {
+			set_variable = brz_state_abolished_var
+		}
+	}
+
+	option = {
+		name = brz_slavery_mod.5.a
+		default_option = yes
+
+		scope:brz_prov_abol_state_scope = {
+			every_scope_pop = {
+				limit = { is_pop_type = slaves }
+				change_poptype = pop_type:laborers
+			}
+			add_modifier = {
+				name = brz_provincial_abolition_mod
+				months = 60
+			}
+		}
+		if = {
+			limit = { has_journal_entry = je_matter_of_slavery }
+			je:je_matter_of_slavery ?= {
+				add_progress = {
+					value = 8
+					name = brz_abolitionist_pressure_bar
+				}
+			}
+		}
+		if = {
+			limit = { has_journal_entry = je_brazilian_landowners_pressure }
+			je:je_brazilian_landowners_pressure ?= {
+				add_progress = {
+					value = -5
+					name = brz_landowner_pressure_bar
+				}
+			}
+		}
+	}
+}
+
+# 6. Post-Abolition Ending 1: Full Integration (merges afro_brazilian into brazilian)
+brz_slavery_mod.6 = {
+	type = country_event
+	placement = root
+
+	title = brz_slavery_mod.6.t
+	desc = brz_slavery_mod.6.d
+	flavor = brz_slavery_mod.6.f
+
+	event_image = {
+		video = "southamerica_christianity"
+	}
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	immediate = {
+		set_variable = brz_post_abolition_finished_var
+		if = {
+			limit = { has_modifier = ex_escravos_m }
+			remove_modifier = ex_escravos_m
+		}
+	}
+
+	option = {
+		name = brz_slavery_mod.6.a
+		default_option = yes
+
+		every_scope_state = {
+			every_scope_pop = {
+				limit = {
+					culture = cu:afro_brazilian
+				}
+				change_pop_culture = {
+					target = cu:brazilian
+					value = 1
+				}
+			}
+		}
+		add_modifier = {
+			name = brz_post_abolition_full_integration_mod
+			months = 120
+		}
+		# Unlock multiculturalism support in Liberalismo Social ideology
+		if = {
+			limit = {
+				ig:ig_intelligentsia ?= {
+					has_ideology = ideology:ideology_liberalismo_social
+				}
+			}
+			ig:ig_intelligentsia ?= {
+				remove_ideology = ideology_liberalismo_social
+				add_ideology = ideology_liberalismo_social_integrated
+			}
+		}
+	}
+}
+
+# 7. Post-Abolition Ending 2: Precarious Integration (Structural Racism)
+brz_slavery_mod.7 = {
+	type = country_event
+	placement = root
+
+	title = brz_slavery_mod.7.t
+	desc = brz_slavery_mod.7.d
+	flavor = brz_slavery_mod.7.f
+
+	event_image = {
+		video = "southamerica_aristocrats"
+	}
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	immediate = {
+		set_variable = brz_post_abolition_finished_var
+		if = {
+			limit = { has_modifier = ex_escravos_m }
+			remove_modifier = ex_escravos_m
+		}
+	}
+
+	option = {
+		name = brz_slavery_mod.7.a
+		default_option = yes
+
+		add_modifier = {
+			name = brz_post_abolition_precarious_integration_mod
+		}
+	}
+}
+
+# 8. Post-Abolition Ending 3: Extreme Segregation
+brz_slavery_mod.8 = {
+	type = country_event
+	placement = root
+
+	title = brz_slavery_mod.8.t
+	desc = brz_slavery_mod.8.d
+	flavor = brz_slavery_mod.8.f
+
+	event_image = {
+		video = "southamerica_slave_chains"
+	}
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+
+	duration = 3
+
+	immediate = {
+		set_variable = brz_post_abolition_finished_var
+		if = {
+			limit = { has_modifier = ex_escravos_m }
+			remove_modifier = ex_escravos_m
+		}
+	}
+
+	option = {
+		name = brz_slavery_mod.8.a
+		default_option = yes
+
+		add_modifier = {
+			name = brz_post_abolition_extreme_segregation_mod
+		}
+		add_radicals = {
+			culture = cu:afro_brazilian
+			value = large_radicals
+		}
+	}
+}
+
+# 9. Landowner Ideology Shift after Eusébio de Queirós + Ventre Livre + Sexagenários
+brz_slavery_mod.9 = {
+	type = country_event
+	placement = root
+
+	title = brz_slavery_mod.9.t
+	desc = brz_slavery_mod.9.d
+	flavor = brz_slavery_mod.9.f
+
+	event_image = {
+		video = "southamerica_aristocrats"
+	}
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	immediate = {
+		set_variable = brz_landowner_ideology_shifted_var
+	}
+
+	option = {
+		name = brz_slavery_mod.9.a
+		default_option = yes
+
+		ig:ig_landowners ?= {
+			if = {
+				limit = { has_ideology = ideology:ideology_brazilian_slavocrat }
+				remove_ideology = ideology_brazilian_slavocrat
+			}
+			add_ideology = ideology_pro_slavery
+		}
+	}
+}

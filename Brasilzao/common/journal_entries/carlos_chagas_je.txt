@@ -1,0 +1,40 @@
+carlos_chagas_je = {
+	
+	group = je_group_brmod
+	
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	
+	complete = {
+		has_variable = carlos_chagas_u
+	}
+	
+	on_complete = {}
+	
+	is_shown_when_inactive = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1909.4.14
+	}
+	
+	possible = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1909.4.14
+        game_date <= 1909.5.14
+	}
+	
+	invalid = {
+		game_date > 1909.6.14
+	}
+	
+	immediate = {
+		trigger_event = {
+			id = carlos_chagas.1
+			days = 0
+			popup = yes
+		}
+	}
+	
+	should_be_pinned_by_default = no
+	can_revolution_inherit = yes
+}

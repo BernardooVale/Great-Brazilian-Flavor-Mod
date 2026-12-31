@@ -17,13 +17,7 @@ encilhamento.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1890.1.17
-        game_date <= 1890.2.17
-        NOT = {
-            has_variable = encilhamento_u
-        }
+        #je
     }
 
     immediate = {

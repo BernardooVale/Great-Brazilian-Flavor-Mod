@@ -30,13 +30,7 @@ questao_christie.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1862.6.17
-        game_date <= 1862.7.17
-        NOT = {
-            has_variable = questao_christie_u
-        }
+        #je
     }
 
     immediate = {

@@ -1,0 +1,40 @@
+encilhamento_je = {
+	
+	group = je_group_brmod
+	
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	
+	complete = {
+		has_variable = encilhamento_u
+	}
+	
+	on_complete = {}
+	
+	is_shown_when_inactive = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1890.1.17
+	}
+	
+	possible = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1890.1.17
+        game_date <= 1890.2.17
+	}
+	
+	invalid = {
+		game_date > 1890.3.17
+	}
+	
+	immediate = {
+		trigger_event = {
+			id = encilhamento.1
+			days = 0
+			popup = yes
+		}
+	}
+	
+	should_be_pinned_by_default = no
+	can_revolution_inherit = yes
+}

@@ -1,6 +1,6 @@
 ﻿building_ouro_preto = {
 	building_group = bg_monuments
-	texture = "gfx/interface/icons/building_icons/etchmiadzin.dds"
+	icon = "gfx/interface/icons/building_icons/etchmiadzin.dds"
 	expandable = no
 	buildable = no
 	downsizeable = no
@@ -19,9 +19,17 @@
 	production_method_groups = {
 		pmg_base_building_ouro_preto
 	}
-	
-	possible = {
+
+	potential = {
 		state_region = s:STATE_MINAS_GERAIS
+	}
+
+	can_build_government = {
+		state_region = s:STATE_MINAS_GERAIS
+	}
+
+	can_build_private = {
+		always = no
 	}
 
 	required_construction = construction_cost_monument
@@ -32,7 +40,7 @@
 
 building_teatro_amazonas = {
 	building_group = bg_monuments
-	texture = "gfx/interface/icons/building_icons/antwerpen_centraal.dds"
+	icon = "gfx/interface/icons/building_icons/antwerpen_centraal.dds"
 	expandable = no
 	downsizeable = no
 	unique = yes
@@ -55,8 +63,16 @@ building_teatro_amazonas = {
 		rubber_mastication
 	}
 
-	possible = {
+	potential = {
 		state_region = s:STATE_AMAZONAS
+	}
+
+	can_build_government = {
+		state_region = s:STATE_AMAZONAS
+	}
+
+	can_build_private = {
+		always = no
 	}
 	
 	required_construction = construction_cost_monument
@@ -67,7 +83,7 @@ building_teatro_amazonas = {
 
 building_brasilia = {
 	building_group = bg_monuments
-	texture = "gfx/interface/icons/building_icons/brasilia.dds"
+	icon = "gfx/interface/icons/building_icons/brasilia.dds"
 	expandable = no
 	downsizeable = no
 	unique = yes
@@ -90,8 +106,16 @@ building_brasilia = {
 		central_planning
 	}
 
-	possible = {
+	potential = {
 		state_region = s:STATE_GOIAS
+	}
+
+	can_build_government = {
+		state_region = s:STATE_GOIAS
+	}
+
+	can_build_private = {
+		always = no
 	}
 	
 	required_construction = construction_cost_monument

@@ -17,13 +17,7 @@ academia_brasileira_letras.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1896.12.15
-        game_date <= 1897.1.15
-        NOT = {
-            has_variable = academia_brasileira_letras_u
-        }
+        #JE
     }
 
     immediate = {

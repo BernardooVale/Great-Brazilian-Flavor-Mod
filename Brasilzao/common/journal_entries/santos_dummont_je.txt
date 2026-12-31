@@ -1,0 +1,41 @@
+santos_dummont_je = {
+	
+	group = je_group_brmod
+
+	
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	
+	complete = {
+		has_variable = santos_dummont_u
+	}
+	
+	on_complete = {}
+	
+	is_shown_when_inactive = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1906.10.23
+	}
+	
+	possible = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1906.10.23
+        game_date <= 1906.11.23
+	}
+	
+	invalid = {
+		game_date > 1906.12.23
+	}
+	
+	immediate = {
+		trigger_event = {
+			id = santos_dummont.1
+			days = 0
+			popup = yes
+		}
+	}
+	
+	should_be_pinned_by_default = no
+	can_revolution_inherit = yes
+}

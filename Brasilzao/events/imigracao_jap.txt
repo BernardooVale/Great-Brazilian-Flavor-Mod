@@ -17,13 +17,7 @@ imigracao_jap.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1896.7.8
-        game_date <= 1896.8.8
-        NOT = {
-            has_variable = imigracao_jap_u
-        }
+        #je
     }
 
     immediate = {

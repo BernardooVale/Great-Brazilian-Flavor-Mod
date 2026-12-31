@@ -17,13 +17,7 @@ semana_arte_moderna.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1922.12.13
-        game_date <= 1923.1.13
-        NOT = {
-            has_variable = semana_arte_moderna_u
-        }
+        #je
     }
 
     immediate = {

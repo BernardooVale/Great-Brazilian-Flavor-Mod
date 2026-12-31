@@ -1,0 +1,161 @@
+brz_immigration_subsidy_button = {
+	name = "brz_immigration_subsidy_button"
+	desc = "brz_immigration_subsidy_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		NOT = { has_modifier = brz_immigration_subsidy_pull_mod }
+	}
+
+	effect = {
+		add_modifier = {
+			name = brz_immigration_subsidy_pull_mod
+			months = 60
+		}
+		add_modifier = {
+			name = brz_immigration_subsidy_cost_mod
+			multiplier = money_amount_multiplier_medium
+			months = 60
+		}
+	}
+
+	ai_chance = {
+		value = 25
+	}
+}
+
+brz_immigration_italy_button = {
+	name = "brz_immigration_italy_button"
+	desc = "brz_immigration_italy_button_desc"
+
+	visible = {
+		NOT = { has_variable = brz_immigration_italy_done_var }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = brz_immigration_italy_sol_tt
+			OR = {
+				AND = {
+					exists = c:ITA
+					average_sol > c:ITA.average_sol
+				}
+				AND = {
+					NOT = { exists = c:ITA }
+					exists = c:SAR
+					average_sol > c:SAR.average_sol
+				}
+				AND = {
+					NOT = { exists = c:ITA }
+					NOT = { exists = c:SAR }
+					average_sol >= 10
+				}
+			}
+		}
+	}
+
+	effect = {
+		set_variable = brz_immigration_italy_done_var
+		add_modifier = {
+			name = brz_immigration_italy_mod
+			months = 240
+		}
+		trigger_event = {
+			id = imigracao_italiana.1
+			days = 0
+			popup = yes
+		}
+	}
+
+	ai_chance = {
+		value = 75
+	}
+}
+
+brz_immigration_germany_button = {
+	name = "brz_immigration_germany_button"
+	desc = "brz_immigration_germany_button_desc"
+
+	visible = {
+		NOT = { has_variable = brz_immigration_germany_done_var }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = brz_immigration_germany_sol_tt
+			OR = {
+				AND = {
+					exists = c:GER
+					average_sol > c:GER.average_sol
+				}
+				AND = {
+					NOT = { exists = c:GER }
+					exists = c:PRU
+					average_sol > c:PRU.average_sol
+				}
+				AND = {
+					NOT = { exists = c:GER }
+					NOT = { exists = c:PRU }
+					average_sol >= 11
+				}
+			}
+		}
+	}
+
+	effect = {
+		set_variable = brz_immigration_germany_done_var
+		add_modifier = {
+			name = brz_immigration_germany_mod
+			months = 240
+		}
+	}
+
+	ai_chance = {
+		value = 75
+	}
+}
+
+brz_immigration_japan_button = {
+	name = "brz_immigration_japan_button"
+	desc = "brz_immigration_japan_button_desc"
+
+	visible = {
+		NOT = { has_variable = brz_immigration_japan_done_var }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = brz_immigration_japan_sol_tt
+			OR = {
+				AND = {
+					exists = c:JAP
+					average_sol > c:JAP.average_sol
+				}
+				AND = {
+					NOT = { exists = c:JAP }
+					average_sol >= 10
+				}
+			}
+		}
+	}
+
+	effect = {
+		set_variable = brz_immigration_japan_done_var
+		add_modifier = {
+			name = brz_immigration_japan_mod
+			months = 240
+		}
+		trigger_event = {
+			id = imigracao_jap.1
+			days = 0
+			popup = yes
+		}
+	}
+
+	ai_chance = {
+		value = 75
+	}
+}

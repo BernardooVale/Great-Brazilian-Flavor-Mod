@@ -17,13 +17,7 @@ bonifacio.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1836.1.2
-        game_date <= 1836.2.3
-        NOT = {
-            has_variable = bonifacio_u
-        }
+        #je
     }
 
     immediate = {

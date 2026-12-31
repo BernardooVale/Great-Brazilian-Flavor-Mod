@@ -1,0 +1,107 @@
+ex_escravos_je = {
+	group = je_group_brmod
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	scripted_progress_bar = brz_post_full_integration_bar
+	scripted_progress_bar = brz_post_precarious_integration_bar
+	scripted_progress_bar = brz_post_extreme_segregation_bar
+
+	outcome = {
+		header = brz_post_full_integration_bar_name
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = brz_post_outcome_full_desc
+		trigger = {
+			scope:journal_entry = {
+				"scripted_bar_progress(brz_post_full_integration_bar)" >= 100
+			}
+		}
+		effect = {
+			trigger_event = { id = brz_slavery_mod.6 days = 0 popup = yes }
+		}
+	}
+
+	outcome = {
+		header = brz_post_precarious_integration_bar_name
+		effect_header = je_standard_on_completion_header
+		color = "blue_negative"
+		conclusion_desc = brz_post_outcome_precarious_desc
+		trigger = {
+			scope:journal_entry = {
+				"scripted_bar_progress(brz_post_precarious_integration_bar)" >= 100
+			}
+		}
+		effect = {
+			trigger_event = { id = brz_slavery_mod.7 days = 0 popup = yes }
+		}
+	}
+
+	outcome = {
+		header = brz_post_extreme_segregation_bar_name
+		effect_header = je_standard_on_completion_header
+		color = "red_negative"
+		conclusion_desc = brz_post_outcome_segregation_desc
+		trigger = {
+			scope:journal_entry = {
+				"scripted_bar_progress(brz_post_extreme_segregation_bar)" >= 100
+			}
+		}
+		effect = {
+			trigger_event = { id = brz_slavery_mod.8 days = 0 popup = yes }
+		}
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = brz_post_status_full
+				trigger = {
+					scope:journal_entry = {
+						"scripted_bar_progress(brz_post_full_integration_bar)" > "scripted_bar_progress(brz_post_precarious_integration_bar)"
+						"scripted_bar_progress(brz_post_full_integration_bar)" > "scripted_bar_progress(brz_post_extreme_segregation_bar)"
+					}
+				}
+			}
+			triggered_desc = {
+				desc = brz_post_status_segregation
+				trigger = {
+					scope:journal_entry = {
+						"scripted_bar_progress(brz_post_extreme_segregation_bar)" > "scripted_bar_progress(brz_post_full_integration_bar)"
+						"scripted_bar_progress(brz_post_extreme_segregation_bar)" > "scripted_bar_progress(brz_post_precarious_integration_bar)"
+					}
+				}
+			}
+			triggered_desc = {
+				desc = brz_post_status_precarious
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+
+	is_shown_when_inactive = {
+		exists = c:BRZ
+		root = c:BRZ
+		has_law_or_variant = law_type:law_slavery_banned
+		NOT = { has_variable = brz_post_abolition_finished_var }
+	}
+
+	possible = {
+		exists = c:BRZ
+		root = c:BRZ
+		has_law_or_variant = law_type:law_slavery_banned
+		NOT = { has_variable = brz_post_abolition_finished_var }
+	}
+
+	immediate = {
+		trigger_event = {
+			id = ex_escravos.1
+			days = 0
+			popup = yes
+		}
+	}
+
+	should_be_pinned_by_default = yes
+	can_revolution_inherit = yes
+}

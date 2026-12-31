@@ -17,13 +17,7 @@ coluna_prestes.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1924.10.28
-        game_date <= 1924.11.28
-        NOT = {
-            has_variable = coluna_prestes_u
-        }
+        #je
     }
 
     immediate = {

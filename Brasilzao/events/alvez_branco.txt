@@ -17,13 +17,7 @@ alvez_branco.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1844.8.12
-        game_date <= 1844.9.12
-        NOT = {
-            has_variable = alvez_branco_u
-        }
+        # je
     }
 
     immediate = {

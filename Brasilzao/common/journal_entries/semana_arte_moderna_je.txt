@@ -1,0 +1,40 @@
+semana_arte_moderna_je = {
+	
+	group = je_group_brmod
+	
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	
+	complete = {
+		has_variable = semana_arte_moderna_u
+	}
+	
+	on_complete = {}
+	
+	is_shown_when_inactive = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1922.12.13
+	}
+	
+	possible = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1922.12.13
+        game_date <= 1923.1.13
+	}
+	
+	invalid = {
+		game_date > 1923.2.13
+	}
+	
+	immediate = {
+		trigger_event = {
+			id = semana_arte_moderna.1
+			days = 0
+			popup = yes
+		}
+	}
+	
+	should_be_pinned_by_default = no
+	can_revolution_inherit = yes
+}

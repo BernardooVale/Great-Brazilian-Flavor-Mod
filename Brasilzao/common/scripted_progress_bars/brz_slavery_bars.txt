@@ -1,0 +1,177 @@
+# === Abolitionist Pressure Bar (0-100, Target + Drift) ===
+brz_abolitionist_pressure_bar = {
+	name = "brz_abolitionist_pressure_bar_name"
+	desc = "brz_abolitionist_pressure_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		add = {
+			desc = "brz_abol_target_drift_tt"
+			value = brz_abolitionist_target_value
+			subtract = "scripted_bar_progress(brz_abolitionist_pressure_bar)"
+			multiply = 0.08
+		}
+	}
+
+	start_value = 10
+	min_value = 0
+	max_value = 100
+}
+
+# === Landowner Pressure Bar (0-100, Reactionary Target + Drift) ===
+brz_landowner_pressure_bar = {
+	name = "brz_landowner_pressure_bar_name"
+	desc = "brz_landowner_pressure_bar_desc"
+
+	default_bad = yes
+
+	monthly_progress = {
+		add = {
+			desc = "brz_land_target_drift_tt"
+			value = brz_landowner_target_value
+			subtract = "scripted_bar_progress(brz_landowner_pressure_bar)"
+			multiply = 0.08
+		}
+	}
+
+	start_value = 25
+	min_value = 0
+	max_value = 100
+}
+
+# === Post-Abolition 3 Independent Bars (0-100 each; first to 100 wins) ===
+brz_post_full_integration_bar = {
+	name = "brz_post_full_integration_bar_name"
+	desc = "brz_post_full_integration_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		if = {
+			limit = { NOT = { has_variable = brz_lei_de_terras_active_var } }
+			add = { desc = "brz_post_no_lei_de_terras_tt" value = 0.6 }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_homesteading
+					has_law = law_type:law_collectivized_agriculture
+				}
+			}
+			add = { desc = "brz_post_agrarian_reform_tt" value = 0.8 }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_cultural_exclusion
+					has_law = law_type:law_multicultural
+				}
+			}
+			add = { desc = "brz_post_inclusive_citizenship_tt" value = 0.7 }
+		}
+		if = {
+			limit = {
+				institution_investment_level = {
+					institution = institution_schools
+					value >= 3
+				}
+			}
+			add = { desc = "brz_post_schools_tt" value = 0.5 }
+		}
+		if = {
+			limit = { literacy_rate >= 0.40 }
+			add = { desc = "brz_post_high_literacy_tt" value = 0.5 }
+		}
+		if = {
+			limit = { average_sol >= 12 }
+			add = { desc = "brz_post_high_sol_tt" value = 0.5 }
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+brz_post_precarious_integration_bar = {
+	name = "brz_post_precarious_integration_bar_name"
+	desc = "brz_post_precarious_integration_bar_desc"
+
+	default = yes
+
+	monthly_progress = {
+		if = {
+			limit = { has_variable = brz_lei_de_terras_active_var }
+			add = { desc = "brz_post_has_lei_de_terras_tt" value = 0.6 }
+		}
+		if = {
+			limit = {
+				average_sol >= 8
+				average_sol < 12
+			}
+			add = { desc = "brz_post_mid_sol_tt" value = 0.6 }
+		}
+		if = {
+			limit = {
+				literacy_rate >= 0.20
+				literacy_rate < 0.40
+			}
+			add = { desc = "brz_post_mid_literacy_tt" value = 0.4 }
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_ethnostate
+					has_law = law_type:law_multicultural
+				}
+			}
+			add = { desc = "brz_post_mid_citizenship_tt" value = 0.3 }
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+brz_post_extreme_segregation_bar = {
+	name = "brz_post_extreme_segregation_bar_name"
+	desc = "brz_post_extreme_segregation_bar_desc"
+
+	default_bad = yes
+
+	monthly_progress = {
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_ethnostate
+					has_law = law_type:law_national_supremacy
+					has_law = law_type:law_racial_segregation
+				}
+			}
+			add = { desc = "brz_post_restrictive_citizenship_tt" value = 0.8 }
+		}
+		if = {
+			limit = { has_variable = brz_lei_de_terras_active_var }
+			add = { desc = "brz_post_seg_lei_de_terras_tt" value = 0.5 }
+		}
+		if = {
+			limit = { average_sol < 9 }
+			add = { desc = "brz_post_low_sol_tt" value = 0.6 }
+		}
+		if = {
+			limit = {
+				any_scope_pop = {
+					culture = cu:afro_brazilian
+					pop_radical_fraction > 0.25
+				}
+			}
+			add = { desc = "brz_post_afro_radicals_tt" value = 0.6 }
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

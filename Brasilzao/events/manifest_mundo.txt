@@ -17,13 +17,7 @@ manifest_mundo.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1849.1.1
-        game_date <= 1849.2.2
-        NOT = {
-            has_variable = manifest_mundo_u
-        }
+        #je
     }
 
     immediate = {

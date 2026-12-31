@@ -1,0 +1,183 @@
+# === Target + Drift Scripted Values for Brazilian Slavery Bars ===
+
+brz_abolitionist_target_value = {
+	value = 5
+
+	# Literacy continuous scale: 20% to 50% (0 -> +25)
+	if = {
+		limit = { literacy_rate > 0.20 }
+		add = {
+			value = literacy_rate
+			subtract = 0.20
+			max = 0.30
+			multiply = 83.33
+		}
+	}
+
+	# Urban IG clout continuous scale: 15% to 40% (0 -> +25)
+	add = {
+		value = 0
+		if = {
+			limit = { exists = ig:ig_intelligentsia }
+			add = ig:ig_intelligentsia.ig_clout
+		}
+		if = {
+			limit = { exists = ig:ig_industrialists }
+			add = ig:ig_industrialists.ig_clout
+		}
+		if = {
+			limit = { exists = ig:ig_trade_unions }
+			add = ig:ig_trade_unions.ig_clout
+		}
+		subtract = 0.15
+		min = 0
+		max = 0.25
+		multiply = 100
+	}
+
+	# Anti-slavery political movement support (primary player lever!)
+	if = {
+		limit = {
+			any_political_movement = {
+				is_political_movement_type = movement_anti_slavery
+			}
+		}
+		add = {
+			value = 0
+			every_political_movement = {
+				limit = { is_political_movement_type = movement_anti_slavery }
+				add = political_movement_support
+			}
+			multiply = 120
+			max = 35
+		}
+	}
+
+	# Good relations with abolitionist Great Britain (intuitive positive incentive)
+	if = {
+		limit = {
+			c:GBR ?= {
+				has_law_or_variant = law_type:law_slavery_banned
+				relations:root >= relations_threshold:cordial
+			}
+		}
+		add = 10
+	}
+	if = {
+		limit = {
+			c:GBR ?= {
+				has_law_or_variant = law_type:law_slavery_banned
+				relations:root >= relations_threshold:amicable
+			}
+		}
+		add = 10
+	}
+	if = {
+		limit = {
+			c:GBR ?= {
+				has_law_or_variant = law_type:law_slavery_banned
+				relations:root >= relations_threshold:friendly
+			}
+		}
+		add = 5
+	}
+
+	# Intelligentsia in government / Landowners marginalized
+	if = {
+		limit = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+		add = 8
+	}
+	if = {
+		limit = { ig:ig_landowners ?= { ig_counts_as_marginal = yes } }
+		add = 15
+	}
+
+	# International pressure from abolitionist Great Powers
+	if = {
+		limit = {
+			any_country = {
+				country_rank = rank_value:great_power
+				has_law_or_variant = law_type:law_slavery_banned
+			}
+		}
+		add = 5
+	}
+
+	# Amendments fuel abolitionist momentum
+	if = {
+		limit = { has_variable = brz_ventre_livre_active_var }
+		add = 8
+	}
+	if = {
+		limit = { has_variable = brz_sexagenarios_active_var }
+		add = 12
+	}
+
+	# Slight drag if ruler is pro-slavery
+	if = {
+		limit = { ruler ?= { has_ideology = ideology:ideology_slaver } }
+		subtract = 10
+	}
+
+	min = 0
+	max = 100
+}
+
+brz_landowner_target_value = {
+	# Reactionary bar: low baseline when player does nothing
+	value = 15
+
+	# Pro-slavery movement support (suppressing it lowers target!)
+	if = {
+		limit = {
+			any_political_movement = {
+				is_political_movement_type = movement_pro_slavery
+			}
+		}
+		add = {
+			value = 0
+			every_political_movement = {
+				limit = { is_political_movement_type = movement_pro_slavery }
+				add = political_movement_support
+			}
+			multiply = 130
+			max = 40
+		}
+	}
+
+	# Landowners clout continuous scale: 25% to 40% (0 -> +20)
+	if = {
+		limit = { ig:ig_landowners ?= { ig_clout > 0.25 } }
+		add = {
+			value = ig:ig_landowners.ig_clout
+			subtract = 0.25
+			max = 0.15
+			multiply = 133.33
+		}
+	}
+
+	# Reactionary anger when displeased
+	if = {
+		limit = { ig:ig_landowners ?= { ig_approval < 0 } }
+		add = 15
+	}
+	if = {
+		limit = { ig:ig_landowners ?= { ig_approval <= -5 } }
+		add = 15
+	}
+
+	# Sesmarias gives structural baseline
+	if = {
+		limit = { has_law = law_type:law_sesmarias }
+		add = 5
+	}
+
+	# Lei de Terras calms the barons
+	if = {
+		limit = { has_variable = brz_lei_de_terras_active_var }
+		subtract = 15
+	}
+
+	min = 0
+	max = 100
+}

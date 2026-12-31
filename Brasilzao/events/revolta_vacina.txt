@@ -17,13 +17,7 @@ revolta_vacina.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1904.11.10
-        game_date <= 1904.12.10
-        NOT = {
-            has_variable = revolta_vacina_u
-        }
+        #je
     }
 
     immediate = {

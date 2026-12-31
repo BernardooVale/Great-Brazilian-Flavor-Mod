@@ -1,0 +1,142 @@
+# === Abolitionist Pressure Bar Tiers (0-19, 20-39, 40-59, 60-79, 80-100) ===
+brz_abolition_tier_2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_pop_support_movement_anti_slavery_mult = 0.10
+}
+
+brz_abolition_tier_3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_pop_support_movement_anti_slavery_mult = 0.25
+	country_radicals_from_sol_change_mult = 0.05
+}
+
+brz_abolition_tier_4 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_pop_support_movement_anti_slavery_mult = 0.45
+	building_group_bg_plantations_throughput_add = -0.05
+	country_authority_mult = -0.05
+}
+
+brz_abolition_tier_5 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_pop_support_movement_anti_slavery_mult = 0.75
+	building_group_bg_plantations_throughput_add = -0.10
+	country_authority_mult = -0.10
+	country_legitimacy_base_add = -5
+}
+
+# === Landowner Pressure Bar Tiers ===
+brz_landowner_tier_2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_ig_landowners_pol_str_mult = 0.10
+}
+
+brz_landowner_tier_3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_ig_landowners_pol_str_mult = 0.20
+	interest_group_approval_add = -1
+}
+
+brz_landowner_tier_4 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_ig_landowners_pol_str_mult = 0.30
+	interest_group_approval_add = -2
+	country_legitimacy_base_add = -5
+}
+
+brz_landowner_tier_5 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_ig_landowners_pol_str_mult = 0.40
+	interest_group_approval_add = -4
+	country_legitimacy_base_add = -10
+}
+
+# === Amendments & Movement Modifiers ===
+brz_movement_ventre_livre_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	political_movement_radicalism_add = -0.10
+}
+
+brz_movement_sexagenarios_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	political_movement_radicalism_add = -0.15
+}
+
+brz_lei_de_terras_approval_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 5
+}
+
+brz_lei_de_terras_rejected_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -4
+}
+
+brz_ventre_livre_landowner_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -2
+}
+
+brz_sexagenarios_landowner_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_approval_add = -2
+}
+
+# === Abolition Financial Compensation ===
+brz_abolition_compensation_cost_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+brz_abolition_compensated_ig_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -3
+}
+
+# === Interprovincial Trade & Provincial Abolition ===
+brz_interprovincial_export_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_group_bg_agriculture_throughput_add = -0.10
+	building_group_bg_plantations_throughput_add = -0.10
+}
+
+brz_interprovincial_import_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_plantations_throughput_add = 0.10
+	state_radicals_from_sol_change_mult = 0.10
+}
+
+brz_provincial_abolition_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_migration_pull_mult = 0.10
+	state_pop_support_movement_anti_slavery_mult = 0.15
+}
+
+# === Victory Boost for Abolitionist Ruler ===
+brz_ruler_victory_prestige_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.10
+	country_legitimacy_base_add = 5
+}
+
+# === Post-Abolition Endings ===
+brz_post_abolition_full_integration_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.10
+	building_throughput_add = 0.05
+	state_radicals_from_sol_change_mult = -0.15
+}
+
+brz_post_abolition_precarious_integration_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_radicals_from_discrimination_mult = 0.10
+	state_pop_qualifications_mult = -0.05
+}
+
+brz_post_abolition_extreme_segregation_mod = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_radicals_from_discrimination_mult = 0.35
+	state_pop_qualifications_mult = -0.20
+	state_migration_pull_mult = -0.15
+	country_authority_mult = 0.25
+}

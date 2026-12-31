@@ -6,7 +6,7 @@
 	state_modifiers = {
 		workforce_scaled = {
 			building_gold_mine_throughput_add = 0.2
-			building_gold_fields_throughput_add = 0.4
+			building_gold_field_throughput_add = 0.4
 		}
 	}
 
@@ -30,7 +30,7 @@ pm_default_building_teatro_amazonas = {
 
 	state_modifiers = {
 		workforce_scaled = {
-			building_arts_academy_throughput_add = 0.2
+			building_art_academy_throughput_add = 0.2
 			building_rubber_plantation_throughput_add = 0.2
 		}
 	}

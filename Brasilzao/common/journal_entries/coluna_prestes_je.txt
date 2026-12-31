@@ -1,0 +1,40 @@
+coluna_prestes_je = {
+	
+	group = je_group_brmod
+	
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	
+	complete = {
+		has_variable = coluna_prestes_u
+	}
+	
+	on_complete = {}
+	
+	is_shown_when_inactive = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1924.10.28
+	}
+	
+	possible = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1924.10.28
+        game_date <= 1924.11.28
+	}
+	
+	invalid = {
+		game_date > 1924.12.28
+	}
+	
+	immediate = {
+		trigger_event = {
+			id = coluna_prestes.1
+			days = 0
+			popup = yes
+		}
+	}
+	
+	should_be_pinned_by_default = no
+	can_revolution_inherit = yes
+}

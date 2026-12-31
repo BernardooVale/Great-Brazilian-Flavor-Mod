@@ -1,0 +1,8 @@
+# Disabled - now integrated into je_brz_post_abolition_immigration
+imigracao_jap_je = {
+	group = je_group_brmod
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	is_shown_when_inactive = { always = no }
+	possible = { always = no }
+	complete = { always = no }
+}

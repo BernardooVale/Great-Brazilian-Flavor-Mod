@@ -1,0 +1,454 @@
+liberal_button = {
+
+	name = liberal_button
+	desc = "liberal_button_desc"
+
+	visible = { always = yes }
+
+	possible = {
+		NOR = {
+			has_modifier = ministro_liberal_1
+			has_modifier = ministro_conservador_1
+			has_modifier = ministro_liberal_2
+			has_modifier = ministro_conservador_2
+			has_modifier = ministro_liberal_3
+			has_modifier = ministro_conservador_3
+			has_modifier = ministro_liberal_5
+			has_modifier = ministro_conservador_5
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				has_modifier = sem_ministro
+			}
+			remove_modifier = sem_ministro
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_liberal_5
+			}
+			add_modifier = {
+				name = ministro_liberal_5
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_liberal_3
+			}
+			remove_variable = ministro_liberal_3
+			set_variable = ministro_liberal_5
+			add_modifier = {
+				name = ministro_liberal_5
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_liberal_2
+			}
+			remove_variable = ministro_liberal_2
+			set_variable = ministro_liberal_3
+			add_modifier = {
+				name = ministro_liberal_3
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_liberal_1
+			}
+			remove_variable = ministro_liberal_1
+			set_variable = ministro_liberal_2
+			add_modifier = {
+				name = ministro_liberal_2
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_conservador_5
+			}
+			remove_variable = ministro_conservador_5
+			set_variable = ministro_liberal_1
+			add_modifier = {
+				name = ministro_liberal_1
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_conservador_1
+			}
+			remove_variable = ministro_conservador_1
+			set_variable = ministro_liberal_1
+			add_modifier = {
+				name = ministro_liberal_1
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_conservador_2
+			}
+			remove_variable = ministro_conservador_2
+			set_variable = ministro_liberal_1
+			add_modifier = {
+				name = ministro_liberal_1
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_conservador_3
+			}
+			remove_variable = ministro_conservador_3
+			set_variable = ministro_liberal_1
+			add_modifier = {
+				name = ministro_liberal_1
+				months = 24
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_variable = ministro_liberal_1
+					has_variable = ministro_conservador_1
+					has_variable = ministro_liberal_2
+					has_variable = ministro_conservador_2
+					has_variable = ministro_liberal_3
+					has_variable = ministro_conservador_3
+					has_variable = ministro_liberal_5
+					has_variable = ministro_conservador_5
+				}
+			}
+			add_modifier = {
+				name = ministro_liberal_1
+				months = 24
+			}
+			set_variable = ministro_liberal_1
+		}
+	}
+
+	ai_chance = {
+		value = 3
+		if = {
+			limit = {
+				has_modifier = sem_ministro
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				ig:ig_landowners = {
+					is_in_government = no
+				}
+			}
+			add = 2
+		}
+		if = {
+			limit = {
+				ig:ig_landowners = {
+					is_in_government = no
+					is_powerful = no
+				}
+			}
+			add = 4
+		}
+		if = {
+			limit = {
+				any_interest_group = {
+					is_in_government = yes
+					OR = {
+						leader = {
+							OR = {
+								has_ideology = ideology:ideology_abolitionist
+								has_ideology = ideology:ideology_humanitarian
+								has_ideology = ideology:ideology_humanitarian_royalist
+							}
+						}
+						OR = {
+							law_stance = {
+								law = law_type:law_slave_trade
+								value = strongly_disapprove
+							}
+							law_stance = {
+								law = law_type:law_legacy_slavery
+								value = strongly_disapprove
+							}
+							law_stance = {
+								law = law_type:law_slave_trade
+								value = disapprove
+							}
+							law_stance = {
+								law = law_type:law_legacy_slavery
+								value = disapprove
+							}
+						}
+					}
+				}
+			}
+			add = 7
+		}
+		if = {
+			limit = {
+				has_modifier = ministro_conservador_1
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				has_modifier = ministro_conservador_2
+			}
+			add = 2
+		}
+		if = {
+			limit = {
+				has_modifier = ministro_conservador_3
+			}
+			add = 3
+		}
+		if = {
+			limit = {
+				has_modifier = ministro_conservador_5
+			}
+			add = 5
+		}
+		if = {
+			limit = {
+				ig:ig_intelligentsia = {
+					ig_approval <= 5
+				}
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				ig:ig_intelligentsia = {
+					is_in_government = yes
+				}
+			}
+			add = 3
+		}
+	}
+
+}
+
+conservador_button = {
+
+	name = conservador_button
+	desc = "conservador_button_desc"
+
+	visible = { always = yes }
+
+	possible = {
+		NOR = {
+			has_modifier = ministro_liberal_1
+			has_modifier = ministro_conservador_1
+			has_modifier = ministro_liberal_2
+			has_modifier = ministro_conservador_2
+			has_modifier = ministro_liberal_3
+			has_modifier = ministro_conservador_3
+			has_modifier = ministro_liberal_5
+			has_modifier = ministro_conservador_5
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				has_modifier = sem_ministro
+			}
+			remove_modifier = sem_ministro
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_conservador_5
+			}
+			add_modifier = {
+				name = ministro_conservador_5
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_conservador_3
+			}
+			remove_variable = ministro_conservador_3
+			set_variable = ministro_conservador_5
+			add_modifier = {
+				name = ministro_conservador_5
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_conservador_2
+			}
+			remove_variable = ministro_conservador_2
+			set_variable = ministro_conservador_3
+			add_modifier = {
+				name = ministro_conservador_3
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_conservador_1
+			}
+			remove_variable = ministro_conservador_1
+			set_variable = ministro_conservador_2
+			add_modifier = {
+				name = ministro_conservador_2
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_liberal_1
+			}
+			remove_variable = ministro_liberal_1
+			set_variable = ministro_conservador_1
+			add_modifier = {
+				name = ministro_conservador_1
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_liberal_2
+			}
+			remove_variable = ministro_liberal_2
+			set_variable = ministro_conservador_1
+			add_modifier = {
+				name = ministro_conservador_1
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_liberal_3
+			}
+			remove_variable = ministro_liberal_3
+			set_variable = ministro_conservador_1
+			add_modifier = {
+				name = ministro_conservador_1
+				months = 24
+			}
+		}
+		if = {
+			limit = { 
+				has_variable = ministro_liberal_5
+			}
+			remove_variable = ministro_liberal_5
+			set_variable = ministro_conservador_1
+			add_modifier = {
+				name = ministro_conservador_1
+				months = 24
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_variable = ministro_liberal_1
+					has_variable = ministro_conservador_1
+					has_variable = ministro_liberal_2
+					has_variable = ministro_conservador_2
+					has_variable = ministro_liberal_3
+					has_variable = ministro_conservador_3
+					has_variable = ministro_liberal_5
+					has_variable = ministro_conservador_5
+				}
+			}
+			add_modifier = {
+				name = ministro_conservador_1
+				months = 24
+			}
+			set_variable = ministro_conservador_1
+		}
+	}
+
+	ai_chance = {
+		value = 1
+		if = {
+			limit = {
+				has_modifier = sem_ministro
+			}
+			add = 1000
+		}
+		if = {
+			limit = {
+				ig:ig_landowners = {
+					is_in_government = yes
+				}
+			}
+			add = 2
+		}
+		if = {
+			limit = {
+				ig:ig_landowners = {
+					is_in_government = yes
+					is_powerful = yes
+				}
+			}
+			add = 4
+		}
+		if = {
+			limit = {
+				any_interest_group = {
+					is_in_government = yes
+					OR = {
+						leader = {
+							has_ideology = ideology:ideology_pro_slavery
+						}
+						OR = {
+							law_stance = {
+								law = law_type:law_slave_trade
+								value = strongly_approve
+							}
+							law_stance = {
+								law = law_type:law_legacy_slavery
+								value = strongly_approve
+							}
+						}
+					}
+				}
+			}
+			add = 7
+		}
+		if = {
+			limit = {
+				has_modifier = ministro_liberal_1
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				has_modifier = ministro_liberal_2
+			}
+			add = 2
+		}
+		if = {
+			limit = {
+				has_modifier = ministro_liberal_3
+			}
+			add = 3
+		}
+		if = {
+			limit = {
+				has_modifier = ministro_liberal_5
+			}
+			add = 5
+		}
+		if = {
+			limit = {
+				ig:ig_landowners = {
+					ig_approval <= 5
+				}
+			}
+			add = 5
+		}
+	}
+}

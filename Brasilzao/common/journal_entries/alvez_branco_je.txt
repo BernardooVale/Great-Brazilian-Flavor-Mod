@@ -1,0 +1,40 @@
+alvez_branco_je = {
+	
+	group = je_group_brmod
+	
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	
+	complete = {
+		has_variable = alvez_branco_u
+	}
+	
+	on_complete = {}
+	
+	is_shown_when_inactive = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1844.8.12
+	}
+	
+	possible = {
+		exists = c:BRZ
+        root = c:BRZ
+		game_date >= 1844.8.12
+		game_date <= 1844.9.12
+	}
+	
+	invalid = {
+		game_date > 1844.10.12
+	}
+	
+	immediate = {
+		trigger_event = {
+			id = alvez_branco.1
+			days = 0
+			popup = yes
+		}
+	}
+	
+	should_be_pinned_by_default = no
+	can_revolution_inherit = yes
+}

@@ -1,0 +1,435 @@
+parlamento_bar = {
+
+	name = parlamento
+	desc = liberais
+	second_desc = conservadores
+	default = yes
+
+	double_sided_bad = yes
+
+	monthly_progress = {
+
+		add = {
+			value = {
+				every_interest_group = {
+					limit = {
+						AND = {
+							law_stance = {
+								law = law_type:law_slavery_banned
+								value >= neutral
+							}
+							law_stance = {
+								law = law_type:law_slave_trade
+								value < neutral
+							}
+						}
+					}
+					add = ig_clout
+				}
+				multiply = 2.5
+			}
+			desc = anti_escravidao
+		}
+		if = {
+			limit = {
+				ig:ig_intelligentsia = {
+					is_in_government = yes
+				}
+			}
+			add = {
+				
+				value = 0.25
+				desc = liberais_poder
+			}
+		}
+		if = {
+			limit = {
+				ig:ig_rural_folk = {
+					AND = {
+						is_in_government = yes
+						is_powerful = yes
+					}
+				}
+			}
+			add = {
+				
+				value = 0.25
+				desc = camponeses_podPoder
+			}
+		}
+		if = {
+			limit = {
+				ig:ig_industrialists = {
+					AND = {
+						is_in_government = yes
+						is_powerful = yes
+					}
+				}
+			}
+			add = {
+				
+				value = 0.25
+				desc = industriais_podPoder
+			}
+		}
+		if = {
+			limit = {
+				has_law = law_type:law_slavery_banned
+			}
+			add = {
+				value = 0.25
+				desc = escravidao_banida
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_homesteading
+					
+				}
+			}
+			add = {
+				value = 0.25
+				desc = reforma_agraria_mod
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_appointed_bureaucrats
+					has_law = law_type:law_elected_bureaucrats
+				}
+			}
+			add = {
+				value = 0.25
+				desc = burocracia_liberal
+			}
+		}
+		if = {
+			limit = {
+				has_law = law_type:law_freedom_of_conscience
+			}
+			add = {
+				value = 0.125
+				desc = divisao_igreja_estado
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_total_separation	
+					has_law = law_type:law_state_atheism
+				}
+			}
+			add = {
+				value = 0.25
+				desc = religiao_ignorada
+			}
+		}
+		if = {
+			limit = {
+				has_law = law_type:law_census_voting
+			}
+			add = {
+				value = 0.125
+				desc = voto_censitario
+			}
+		}
+		if = {
+			limit = {
+				has_law = law_type:law_universal_suffrage
+			}
+			add = {
+				value = 0.25
+				desc = voto_universal
+			}
+		}
+		if = {
+			limit = {
+				has_law = law_type:law_dedicated_police
+			}
+			add = {
+				value = 0.125
+				desc = policia_dedicada
+			}
+		}
+		if = {
+			limit = {
+				root.government_legitimacy >= 50
+			}
+			add = {
+				value = 0.125
+				desc = governo_legitimo
+			}
+		}
+		if = {
+			limit = {
+				root.government_legitimacy >= 75
+			}
+			add = {
+				value = 0.125
+				desc = governo_mtt_legitimo
+			}
+		}
+		if = {
+			limit = {
+				has_modifier = restricted_slave_trade_ig_modifier
+			}
+			add = {
+				value = 0.25
+				desc = limitando_comercio_escravos
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_modifier = ministro_liberal_1
+					has_modifier = ministro_liberal_2
+					has_modifier = ministro_liberal_3
+					has_modifier = ministro_liberal_5
+				}
+			}
+			add = {
+				value = 0.25
+				desc = ministro_liberal
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					has_variable = pedropoints
+					var:pedropoints > 5	
+				}
+			}
+			add = {
+				value = 0.125
+				desc = pedro_sim
+			}
+		}
+		subtract = {
+			value = {
+				every_interest_group = {
+					limit = {
+						law_stance = {
+							law = law_type:law_slavery_banned
+							value < neutral
+						}
+					}
+					add = ig_clout
+				}
+				multiply = 2.5
+			}
+			desc = pro_escravidao
+		}
+		if = {
+			limit = {
+				has_law = law_type:law_slave_trade
+			}
+			subtract = {
+				value = 0.25
+				desc = comercio_escravos
+			}
+		}
+		if = {
+			limit = {
+				has_law = law_type:law_legacy_slavery
+			}
+			subtract = {
+				value = 0.125
+				desc = escravidao_hereditaria
+			}
+		}
+		if = {
+			limit = {
+				has_law = law_type:law_tenant_farmers
+			}
+			subtract = {
+				value = 0.25
+				desc = camponeses_presos
+			}
+		}
+		if = {
+			limit = {
+				has_law = law_type:law_hereditary_bureaucrats
+			}
+			subtract = {
+				value = 0.25
+				desc = burocracia_latifundiaria
+			}
+		}
+		if = {
+			limit = {
+				has_law = law_type:law_state_religion
+			}
+			subtract = {
+				value = 0.125
+				desc = estado_junto_igreja
+			}
+		}
+		if = {
+			limit = {
+				has_law = law_type:law_landed_voting
+			}
+			subtract = {
+				value = 0.25
+				desc = voto_cabresto
+			}
+		}
+		if = {
+			limit = {
+				has_law = law_type:law_local_police
+			}
+			subtract = {
+				value = 0.125
+				desc = policia_local
+			}
+		}
+		if = {
+			limit = {
+				ig:ig_devout = {
+					AND = {
+						is_in_government = yes
+						is_powerful = yes
+					}
+				}
+			}
+			subtract = {
+				value = 0.25
+				desc = igreja_podPoder
+			}
+		}
+		if = {
+			limit = {
+				ig:ig_armed_forces = {
+					AND = {
+						is_in_government = yes
+						is_powerful = yes
+					}
+				}
+			}
+			subtract = {
+				value = 0.25
+				desc = exercito_podPoder
+			}
+		}
+		if = {
+			limit = {
+				ig:ig_landowners = {
+					AND = {
+						is_powerful = yes
+					}
+				}
+			}
+			subtract = {
+				value = 0.25
+				desc = latifundiarios_poderosos
+			}
+		}
+		if = {
+			limit = {
+				root.government_legitimacy < 50
+			}
+			subtract = {
+				value = 0.125
+				desc = governo_ilegitimo
+			}
+		}
+		if = {
+			limit = {
+				root.government_legitimacy <= 25
+			}
+			subtract = {
+				value = 0.125
+				desc = governo_mtt_ilegitimo
+			}
+		}
+		if = {
+			limit = {
+				has_modifier = unrestricted_slave_trade_modifier
+			}
+			subtract = {
+				value = 0.25
+				desc = comercio_escravos_liberado
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_modifier = ministro_conservador_1
+					has_modifier = ministro_conservador_2
+					has_modifier = ministro_conservador_3
+					has_modifier = ministro_conservador_5
+				}
+			}
+			subtract = {
+				value = 0.25
+				desc = ministro_conservador
+			}
+		}
+		if = {
+			limit = {
+				AND = {
+					has_variable = pedropoints
+					var:pedropoints < 5	
+				}
+			}
+			subtract = {
+				value = 0.125
+				desc = pedro_nao
+			}
+		}
+		if = {
+			limit = {
+				ig:ig_armed_forces = {
+					ig_approval <= -5
+				}
+			}
+			subtract = {
+				value = {
+					ig:ig_armed_forces = {
+						add = ig_clout
+					}
+					multiply = 2.5
+				}
+				desc = exercito_descontente
+			}
+		}
+		if = {
+			limit = {
+				ig:ig_petty_bourgeoisie = {
+					ig_approval <= -5
+				}
+			}
+			subtract = {
+				value = {
+					ig:ig_petty_bourgeoisie = {
+						add = ig_clout
+					}
+					multiply = 2.5
+				}
+				desc = classe_media_descontente
+			}
+		}
+		if = {
+			limit = {
+				ig:ig_devout = {
+					ig_approval <= -5
+				}
+			}
+			subtract = {
+				value = {
+					ig:ig_devout = {
+						add = ig_clout
+					}
+					multiply = 2.5
+				}
+				desc = crentes
+			}
+		}
+	}
+
+	start_value = 100
+	min_value = 0
+	max_value = 200
+
+}

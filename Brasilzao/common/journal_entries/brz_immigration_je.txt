@@ -1,0 +1,47 @@
+je_brz_post_abolition_immigration = {
+	group = je_group_brmod
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	is_shown_when_inactive = {
+		exists = c:BRZ
+		root = c:BRZ
+		has_law_or_variant = law_type:law_slavery_banned
+	}
+
+	possible = {
+		exists = c:BRZ
+		root = c:BRZ
+		has_law_or_variant = law_type:law_slavery_banned
+	}
+
+	immediate = {
+		add_modifier = {
+			name = brz_immigration_base_mod
+			months = 240
+		}
+	}
+
+	timeout = 10950 # 30 anos
+
+	scripted_button = brz_immigration_subsidy_button
+	scripted_button = brz_immigration_italy_button
+	scripted_button = brz_immigration_germany_button
+	scripted_button = brz_immigration_japan_button
+
+	complete = {
+		has_variable = brz_immigration_italy_done_var
+		has_variable = brz_immigration_germany_done_var
+		has_variable = brz_immigration_japan_done_var
+	}
+
+	on_complete = {
+		remove_modifier = brz_immigration_base_mod
+	}
+
+	on_timeout = {
+		remove_modifier = brz_immigration_base_mod
+	}
+
+	should_be_pinned_by_default = no
+	can_revolution_inherit = yes
+}

@@ -17,13 +17,7 @@ lei_terras.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1850.9.18
-        game_date <= 1850.10.18
-        NOT = {
-            has_variable = lei_terras_u
-        }
+        #je
     }
 
     immediate = {

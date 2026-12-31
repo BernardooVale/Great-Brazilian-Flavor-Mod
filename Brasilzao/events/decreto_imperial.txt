@@ -17,14 +17,7 @@ decreto_imperial.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1847.1.1
-        game_date <= 1847.2.2
-        has_law = law_type:law_monarchy
-        NOT = {
-            has_variable = decreto_imperial_u
-        }
+        #je
     }
 
     immediate = {

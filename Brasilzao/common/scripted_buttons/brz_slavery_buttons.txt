@@ -1,0 +1,139 @@
+# Button: Enact Lei Eusébio de Queirós ("Para Inglês Ver")
+brz_eusebio_queiros_button = {
+	name = "brz_eusebio_queiros_button"
+	desc = "brz_eusebio_queiros_button_desc"
+
+	visible = {
+		has_law = law_type:law_slave_trade
+	}
+
+	possible = {
+		has_law = law_type:law_slave_trade
+		has_journal_entry = je_matter_of_slavery
+		custom_tooltip = {
+			text = brz_req_abol_40_tt
+			je:je_matter_of_slavery ?= {
+				"scripted_bar_progress(brz_abolitionist_pressure_bar)" >= 40
+			}
+		}
+	}
+
+	effect = {
+		set_variable = brz_eusebio_unlocked_var
+		activate_law = law_type:law_eusebio_queiros
+	}
+
+	ai_chance = {
+		value = 100
+	}
+}
+
+# Button: Pass Lei do Ventre Livre amendment
+brz_ventre_livre_button = {
+	name = "brz_ventre_livre_button"
+	desc = "brz_ventre_livre_button_desc"
+
+	visible = {
+		NOT = { has_law_or_variant = law_type:law_slavery_banned }
+		NOT = { has_variable = brz_ventre_livre_active_var }
+	}
+
+	possible = {
+		OR = {
+			has_law = law_type:law_eusebio_queiros
+			has_law_or_variant = law_type:law_legacy_slavery
+		}
+		has_journal_entry = je_matter_of_slavery
+		custom_tooltip = {
+			text = brz_req_abol_50_tt
+			je:je_matter_of_slavery ?= {
+				"scripted_bar_progress(brz_abolitionist_pressure_bar)" >= 50
+			}
+		}
+	}
+
+	effect = {
+		set_variable = brz_ventre_livre_unlocked_var
+		set_variable = brz_ventre_livre_active_var
+		active_law:lawgroup_slavery ?= {
+			add_amendment = {
+				type = amendment_ventre_livre
+				sponsor = PREV.ig:ig_intelligentsia
+				cooldown = 12
+			}
+		}
+		if = {
+			limit = { has_journal_entry = je_brazilian_landowners_pressure }
+			je:je_brazilian_landowners_pressure ?= {
+				add_progress = {
+					value = 15
+					name = brz_landowner_pressure_bar
+				}
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_ventre_livre_landowner_mod
+				months = 60
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 50
+	}
+}
+
+# Button: Pass Lei dos Sexagenários amendment
+brz_sexagenarios_button = {
+	name = "brz_sexagenarios_button"
+	desc = "brz_sexagenarios_button_desc"
+
+	visible = {
+		NOT = { has_law_or_variant = law_type:law_slavery_banned }
+		has_variable = brz_ventre_livre_active_var
+		NOT = { has_variable = brz_sexagenarios_active_var }
+	}
+
+	possible = {
+		has_variable = brz_ventre_livre_active_var
+		has_journal_entry = je_matter_of_slavery
+		custom_tooltip = {
+			text = brz_req_abol_70_tt
+			je:je_matter_of_slavery ?= {
+				"scripted_bar_progress(brz_abolitionist_pressure_bar)" >= 70
+			}
+		}
+	}
+
+	effect = {
+		set_variable = brz_sexagenarios_unlocked_var
+		set_variable = brz_sexagenarios_active_var
+		active_law:lawgroup_slavery ?= {
+			add_amendment = {
+				type = amendment_sexagenarios
+				sponsor = PREV.ig:ig_intelligentsia
+				cooldown = 12
+			}
+		}
+		if = {
+			limit = { has_journal_entry = je_brazilian_landowners_pressure }
+			je:je_brazilian_landowners_pressure ?= {
+				add_progress = {
+					value = 10
+					name = brz_landowner_pressure_bar
+				}
+			}
+		}
+		ig:ig_landowners ?= {
+			add_modifier = {
+				name = brz_sexagenarios_landowner_mod
+				months = 60
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 50
+	}
+}

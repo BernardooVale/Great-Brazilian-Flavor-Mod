@@ -17,13 +17,7 @@ revoltas_liberais.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1842.1.1
-        game_date <= 1842.2.2
-        NOT = {
-            has_variable = revoltas_liberais_u
-        }
+        #je
     }
 
     immediate = {

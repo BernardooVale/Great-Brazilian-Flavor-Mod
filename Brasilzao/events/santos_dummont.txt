@@ -17,13 +17,7 @@ santos_dummont.1 = {
     duration = 2
 
     trigger = {
-        exists = c:BRZ
-        root = c:BRZ
-        game_date >= 1906.10.23
-        game_date <= 1906.11.23
-        NOT = {
-            has_variable = santos_dummont_u
-        }
+        #je
     }
 
     immediate = {
